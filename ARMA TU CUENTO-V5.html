@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARMA TU CUENTO - Trama en Juegos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Fredoka e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#6d28d9',
+                            'purple-light': '#a78bfa',
+                            'purple-dark': '#4c1d95',
+                            fuchsia: '#db2777',
+                            'fuchsia-light': '#f472b6',
+                            green: '#10b981',
+                            'green-light': '#34d399',
+                            darkbg: '#0f051d'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-fuchsia': '0 0 15px rgba(219, 39, 119, 0.6)',
+                        'neon-purple': '0 0 15px rgba(109, 40, 217, 0.6)',
+                        'neon-green': '0 0 15px rgba(16, 185, 129, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f051d;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(109, 40, 217, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(219, 39, 119, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .text-glow {
+            text-shadow: 0 0 8px rgba(219, 39, 119, 0.5);
+        }
+        .text-glow-green {
+            text-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+        }
+        .card-perspective {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #150924;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #db2777;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col overflow-x-hidden selection:bg-brand-fuchsia selection:text-white">
+
+    <header class="relative z-10 px-6 py-4 border-b border-purple-900/40 bg-purple-950/30 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="restartGame()">
+                <div class="bg-gradient-to-tr from-brand-fuchsia to-brand-purple p-2.5 rounded-2xl shadow-lg transform rotate-[-3deg] hover:rotate-0 transition-transform">
+                    <i class="fas fa-book-open text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-2xl tracking-wide bg-gradient-to-r from-fuchsia-400 via-purple-300 to-emerald-300 bg-clip-text text-transparent">
+                        TRAMA EN JUEGOS
+                    </h1>
+                    <!-- Subtítulo con Gráficos Vectoriales Inline en lugar de emojis -->
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <span class="text-xs text-brand-purple-light tracking-wider uppercase font-bold">lectura + gamificación análoga</span>
+                        <div class="flex items-center gap-1.5 ml-1">
+                            <!-- SVG Libro Abierto Claro -->
+                            <svg class="w-4 h-4 text-brand-purple-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" title="Lectura">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                            <!-- SVG Paleta de Artista Clara con manchas de color -->
+                            <svg class="w-4 h-4 text-brand-fuchsia-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" title="Creatividad">
+                                <path d="M12 22C17.52 22 22 17.52 22 12S17.52 2 12 2 2 6.48 2 12c0 2.76 1.11 5.25 2.9 7.1.16.16.23.4.15.62-.15.73-.08 1.49.19 2.16.12.3.45.4.71.23.67-.45 1.44-.67 2.22-.61.22.02.4.16.5.36.1.2.2.4.3.6C10.02 22 10.97 22 12 22z"/>
+                                <circle cx="7.5" cy="10.5" r="1.5" fill="currentColor"/>
+                                <circle cx="11.5" cy="7.5" r="1.5" fill="currentColor"/>
+                                <circle cx="16.5" cy="9.5" r="1.5" fill="currentColor"/>
+                            </svg>
+                            <!-- SVG Pluma Estilográfica Clara -->
+                            <svg class="w-4 h-4 text-brand-green-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" title="Escritura">
+                                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                                <line x1="16" y1="8" x2="2" y2="22"/>
+                                <line x1="17.5" y1="15" x2="9" y2="15"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contador de Historias Creadas -->
+            <div class="bg-purple-900/40 border border-purple-500/30 px-4 py-2 rounded-full flex items-center gap-3 text-sm">
+                <span class="flex h-3 w-3 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-fuchsia opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-fuchsia"></span>
+                </span>
+                <span class="font-medium text-purple-200">
+                    ✨ Historias creadas hoy: <strong id="globalCounter" class="text-brand-fuchsia font-bold text-base">142</strong>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+
+        <!-- PANTALLA INICIAL: BIENVENIDA -->
+        <section id="screen-welcome" class="flex flex-col items-center py-6">
+            
+            <!-- Contenedor Principal (Título y Lema arriba) -->
+            <div class="w-full max-w-4xl text-center space-y-6 mb-10">
+                <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+                    Los libros cuentan historias.<br>
+                    <span class="text-brand-fuchsia text-glow">Tú puedes imaginar</span> <span class="text-brand-green">otras nuevas.</span>
+                </h2>
+                <p class="text-base sm:text-lg text-purple-200 max-w-2xl mx-auto leading-relaxed">
+                    Combina personajes, lugares y acciones para construir aventuras únicas. Juega, crea y descubre que cada historia comienza con una idea.
+                </p>
+
+                <!-- Botón Comenzar a Jugar -->
+                <div class="flex flex-col items-center justify-center pt-6 space-y-3">
+                    <button onclick="playIntroAndStart()" class="group relative inline-flex items-center justify-center p-1.5 overflow-hidden text-2xl font-bold text-white rounded-3xl bg-gradient-to-br from-brand-fuchsia via-brand-purple to-brand-green hover:from-brand-fuchsia hover:to-brand-green hover:text-white focus:ring-4 focus:outline-none focus:ring-purple-800 transition-all duration-300 shadow-2xl shadow-fuchsia-950/60 transform hover:scale-105 active:scale-95 max-w-md w-full sm:w-auto">
+                        <span class="relative px-12 py-5 transition-all ease-in duration-75 bg-[#1b0e30] rounded-[1.4rem] group-hover:bg-opacity-0 w-full flex items-center justify-center gap-4 text-lg sm:text-xl font-extrabold tracking-widest">
+                            <span>CREA TU HISTORIA</span>
+                            <i class="fas fa-magic text-brand-green group-hover:text-white group-hover:translate-x-1.5 transition-all"></i>
+                        </span>
+                        <span class="absolute top-0 left-0 w-full h-full bg-white/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></span>
+                    </button>
+                    <div class="text-sm font-bold text-brand-purple-light tracking-widest animate-bounce flex flex-col items-center gap-1">
+                        <span>↓ Descubre cómo funciona</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pasos Educativos del Juego -->
+            <div class="w-full max-w-5xl mb-12 pt-8 pb-8 border-t border-b border-purple-900/40">
+                <h3 class="font-display text-xl sm:text-2xl text-center text-purple-200 mb-8 flex items-center justify-center gap-3 flex-wrap">
+                    <!-- SVG Dado de juego reemplazado por Dado Vectorial Ilustrado -->
+                    <svg class="w-6 h-6 text-brand-fuchsia inline-block filter drop-shadow-[0_0_5px_rgba(219,39,119,0.5)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="4" ry="4"/>
+                        <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+                        <circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/>
+                        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                    </svg>
+                    <span>Antes de comenzar, sigue estos 3 pasos para convertirte en el autor de tu propia historia.</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-slate-300 items-stretch">
+                    
+                    <!-- PASO 1 -->
+                    <div class="bg-purple-950/40 border border-purple-900/50 p-6 rounded-[2rem] flex flex-col justify-between text-center transition-all hover:border-brand-fuchsia/40">
+                        <div>
+                            <div class="bg-gradient-to-tr from-brand-fuchsia to-purple-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 font-display font-bold text-xl text-white shadow-lg">1</div>
+                            <h4 class="font-display font-bold text-white text-lg mb-3 tracking-wide uppercase">ARMA TU HISTORIA</h4>
+                            
+                            <!-- Ilustración del paso 1 -->
+                            <div class="w-24 h-24 mx-auto mb-4 bg-purple-900/20 rounded-2xl p-2 flex items-center justify-center">
+                                <svg viewBox="0 0 100 100" class="w-full h-full text-brand-fuchsia filter drop-shadow-[0_0_8px_rgba(219,39,119,0.5)]">
+                                    <rect x="20" y="10" width="35" height="55" rx="5" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(-10 37 37)"/>
+                                    <rect x="45" y="15" width="35" height="55" rx="5" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(10 62 42)"/>
+                                    <path d="M40 40 Q50 30 60 40 M50 25 L50 45" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                                    <circle cx="50" cy="50" r="4" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            
+                            <p class="text-xs text-purple-100 leading-relaxed text-left">Gira las cartas y selecciona un personaje, un lugar y una acción. Obtendrás una combinación única que será el punto de partida para crear tu propia historia. No existen respuestas correctas: deja que tu imaginación construya una aventura diferente cada vez.</p>
+                        </div>
+                        <div class="pt-5">
+                            <button onclick="playIntroAndStart()" class="w-full bg-brand-fuchsia hover:bg-brand-fuchsia/80 text-white font-display font-bold text-xs py-2.5 px-4 rounded-xl transition-all shadow-md transform hover:scale-[1.03] active:scale-95 flex items-center justify-center gap-2">
+                                <span>Comenzar historia</span> <i class="fas fa-magic"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2 -->
+                    <div class="bg-purple-950/40 border border-purple-900/50 p-6 rounded-[2rem] flex flex-col justify-between text-center transition-all hover:border-brand-purple/40">
+                        <div>
+                            <div class="bg-gradient-to-tr from-brand-purple to-purple-500 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 font-display font-bold text-xl text-white shadow-lg">2</div>
+                            <h4 class="font-display font-bold text-white text-lg mb-3 tracking-wide uppercase">TRANSFORMA TU HISTORIA</h4>
+                            
+                            <!-- Ilustración del paso 2 -->
+                            <div class="w-24 h-24 mx-auto mb-4 bg-purple-900/20 rounded-2xl p-2 flex items-center justify-center">
+                                <svg viewBox="0 0 100 100" class="w-full h-full text-brand-purple-light filter drop-shadow-[0_0_8px_rgba(167,139,250,0.5)]">
+                                    <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="3"/>
+                                    <path d="M40 50 L48 58 L65 42" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M30 25 L35 32 M70 25 L65 32 M50 15 L50 22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            
+                            <p class="text-xs text-purple-100 leading-relaxed text-left">Dale vida a tu historia de la manera que prefieras. Escríbela, ponle voz a sus personajes grabando un audio o represéntala mediante un dibujo en la pizarra digital interactiva. Cada historia puede contarse de muchas formas.</p>
+                        </div>
+                        <div class="pt-5">
+                            <button onclick="playIntroAndStart()" class="w-full bg-brand-purple hover:bg-brand-purple/80 text-white font-display font-bold text-xs py-2.5 px-4 rounded-xl transition-all shadow-md transform hover:scale-[1.03] active:scale-95 flex items-center justify-center gap-2">
+                                <span>Crear mi versión</span> <i class="fas fa-feather"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3 -->
+                    <div class="flex flex-col justify-between gap-4">
+                        <div class="bg-purple-950/40 border border-purple-900/50 p-6 rounded-[2rem] flex flex-col justify-between text-center transition-all hover:border-brand-green/40 flex-grow">
+                            <div>
+                                <div class="bg-gradient-to-tr from-brand-green to-emerald-400 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 font-display font-bold text-xl text-white shadow-lg">3</div>
+                                <h4 class="font-display font-bold text-white text-lg mb-3 tracking-wide uppercase">SÉ EL ARTISTA DE TU PORTADA</h4>
+                                <p class="text-xs text-purple-100 leading-relaxed text-left">Convierte tu historia en una obra única. Genera una portada inspirada en tu cuento y descubre las habilidades que usaste para crearla: imaginación, creatividad, comunicación, empatía y resolución de problemas. Añade un título y guarda tu creación como el autor de una nueva historia.</p>
+                            </div>
+                            <div class="pt-5">
+                                <button onclick="playIntroAndStart()" class="w-full bg-brand-green hover:bg-brand-green-light hover:text-purple-950 text-purple-950 font-display font-bold text-xs py-2.5 px-4 rounded-xl transition-all shadow-md transform hover:scale-[1.03] active:scale-95 flex items-center justify-center gap-2">
+                                    <span>Crear portada</span> <i class="fas fa-book-sparkles"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bloque de Habilidades Descubiertas -->
+                        <div class="bg-purple-950/80 border border-amber-500/20 p-4 rounded-2xl text-left shadow-lg">
+                            <h5 class="font-display font-bold text-amber-400 text-xs flex items-center gap-1.5 uppercase tracking-wide">
+                                <!-- Reemplazado ícono de trofeo con una copa vectorial inline -->
+                                <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                                    <path d="M4 22h16"/>
+                                    <path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"/>
+                                    <path d="M12 2a5 5 0 0 0-5 5v3c0 2.44 1.76 4.46 4.07 4.91L12 15l.93-.09C15.24 14.46 17 12.44 17 10V7a5 5 0 0 0-5-5z"/>
+                                </svg>
+                                <span>Las habilidades que descubriste</span>
+                            </h5>
+                            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[10px] font-medium text-slate-300 pt-2">
+                                <div class="flex items-center gap-1.5"><i class="far fa-square text-brand-fuchsia text-xs"></i> Creatividad</div>
+                                <div class="flex items-center gap-1.5"><i class="far fa-square text-brand-purple-light text-xs"></i> Imaginación</div>
+                                <div class="flex items-center gap-1.5"><i class="far fa-square text-brand-green-light text-xs"></i> Comunicación</div>
+                                <div class="flex items-center gap-1.5"><i class="far fa-square text-amber-400 text-xs"></i> Trabajo en equipo</div>
+                                <div class="flex items-center gap-1.5"><i class="far fa-square text-teal-400 text-xs"></i> Expresión emocional</div>
+                                <div class="flex items-center gap-1.5"><i class="far fa-square text-rose-400 text-xs"></i> Resolución de problemas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Sección Continúa la aventura -->
+            <div class="w-full max-w-5xl text-center space-y-3 mt-4 mb-8">
+                <h3 class="font-display text-3xl font-extrabold text-white text-glow-green">
+                    Continúa la aventura
+                </h3>
+                <p class="text-sm sm:text-base text-purple-200 max-w-5xl mx-auto lg:whitespace-nowrap">
+                    Cuando termines tu historia, sigue explorando nuevas formas de leer, jugar e imaginar.
+                </p>
+            </div>
+
+            <!-- Galería de 3 Columnas Reales -->
+            <div class="w-full max-w-5xl mb-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Cajón 1: Cuentos infantiles para leer -->
+                <div onclick="openStoriesModal()" class="rounded-[2.5rem] overflow-hidden border-4 border-brand-fuchsia/40 shadow-2xl relative h-64 sm:h-[300px] bg-purple-950 group cursor-pointer transform hover:scale-[1.02] transition-all duration-300">
+                    <img src="https://scontent-bog2-1.xx.fbcdn.net/v/t39.30808-6/517598656_10232443442642557_7504649421073244424_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFjaQWdzrSY4QRtsT669VJLsie2VexVG9eyJ7ZV7FUb10SZ-80F88aogVW6bWrOMLU&_nc_ohc=exLN8AeaGtYQ7kNvwE3TJbo&_nc_oc=AdqMgb-92rZ0ym60RIu6iP7KsUazjDe7ACsyj1IJbXAc2DyIEIvaU9qdZreMV9aDckk&_nc_zt=23&_nc_ht=scontent-bog2-1.xx&_nc_gid=CBrQSwn1myZA08wA8bN0ng&_nc_ss=7b2a8&oh=00_Af8nf6_BYWbHPjyflvL5rXVAPfA8Q3IUPJyrwhpIdOCMGg&oe=6A38AF89" alt="Cuentos Infantiles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x500/1e1135/ffffff?text=Cuentos+Infantiles'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#150924] via-transparent to-transparent opacity-85"></div>
+                    <div class="absolute top-4 left-0 right-0 flex justify-center z-10">
+                        <span class="bg-brand-fuchsia text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg flex items-center gap-1.5">
+                            <!-- Icono SVG Libro -->
+                            <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                            <span>Cuentos para Leer</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Cajón 2: Diversión en familia -->
+                <div onclick="openBoardGamesModal()" class="rounded-[2.5rem] overflow-hidden border-4 border-amber-500/40 shadow-2xl relative h-64 sm:h-[300px] bg-purple-950 group cursor-pointer transform hover:scale-[1.02] transition-all duration-300">
+                    <img src="https://scontent-bog2-1.xx.fbcdn.net/v/t39.30808-6/720269221_10236643897651307_6484895790290309536_n.jpg?stp=dst-jpg_tt6&cstp=mx1200x1600&ctp=s1200x1600&_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFOz-3Ehidy9o96mZxuDXIPRXTv5PEq83xFdO_k8SrzfKbSuO4hXGPiqS8rthRrhMY&_nc_ohc=Vpx65rKkw10Q7kNvwG8gPgJ&_nc_oc=AdqcRW7nhrYoXnD4WntoacWgQvFRttnRJ7ms4lq3KQ-7zCVB3Wc5VkWI6Os425wtvFo&_nc_zt=23&_nc_ht=scontent-bog2-1.xx&_nc_gid=9E0n6wUHxddtYSjTle_rjQ&_nc_ss=7b2a8&oh=00_Af9XXWr1lZ2wGiSn14a_g4dbbOGkVn8-aAh8Axvgs88s4Q&oe=6A3764B5" alt="Juegos de Mesa" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x500/1e1135/ffffff?text=Juegos+de+Mesa'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#150924] via-transparent to-transparent opacity-85"></div>
+                    <div class="absolute top-4 left-0 right-0 flex justify-center z-10">
+                        <span class="bg-amber-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg flex items-center gap-1.5">
+                            <!-- Icono SVG Dado de juego -->
+                            <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="4" ry="4"/>
+                                <circle cx="8.5" cy="8.5" r="1"/>
+                                <circle cx="15.5" cy="15.5" r="1"/>
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                            </svg>
+                            <span>Diversión en Familia</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Cajón 3: Podcast Oficial -->
+                <div onclick="window.open('https://open.spotify.com/show/0m773DG8qpucjNAScNIR5Z', '_blank')" class="rounded-[2.5rem] overflow-hidden border-4 border-brand-green/40 shadow-2xl relative h-64 sm:h-[300px] bg-purple-950 group cursor-pointer transform hover:scale-[1.02] transition-all duration-300">
+                    <img src="https://scontent-bog2-1.xx.fbcdn.net/v/t39.30808-6/494143409_1217556087044535_4004911234119962251_n.jpg?stp=dst-jpg_tt6&cstp=mx400x400&ctp=s400x400&_nc_cat=103&ccb=1-7&_nc_ohc=0kVZu-G1VtQQ7kNvwGFY4SH&_nc_oc=AdrJyRQgGeGIjCbWlTzFWvqnhprVWkoAaTCil-1kCkoPQl0YAPT6XyTMtycxHkKB9aE&_nc_zt=23&_nc_ht=scontent-bog2-1.xx&_nc_gid=yrxDmhygq_1Smkva_kc0Jw&_nc_ss=7b2a8&oh=00_Af9tgHUlciOJiK2dgPf_RynB0dGHHVJiUbSX8DQIDF9Yjg&oe=6A375A36" alt="Estación Física Interactiva" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x500/1e1135/ffffff?text=Estacion+de+Biblioteca'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#150924] via-transparent to-transparent opacity-85"></div>
+                    <div class="absolute top-4 left-0 right-0 flex justify-center z-10">
+                        <span class="bg-[#1DB954] text-[#120521] text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg flex items-center gap-1.5 animate-pulse">
+                            <!-- Icono SVG Spotify/Podcast -->
+                            <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24">
+                                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.98-.336.075-.67-.136-.746-.472-.076-.336.135-.67.472-.746 3.855-.88 7.15-.5 9.82 1.135.295.18.387.565.207.856zm1.224-2.724c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.08-1.182-.413.125-.847-.107-.972-.52-.125-.413.107-.847.52-.972 3.676-1.115 8.243-.57 11.346 1.336.368.226.488.707.26 1.078zm.107-2.82c-3.26-1.937-8.644-2.12-11.756-1.174-.5.15-1.022-.136-1.173-.635-.15-.5.136-1.022.635-1.173 3.618-1.1 9.554-.893 13.31 1.34.452.27.6.853.33 1.303-.27.45-.85.6-1.304.34z"/>
+                            </svg>
+                            <span>Podcast Oficial</span>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PANTALLA 2: EL TABLERO DEL JUEGO -->
+        <section id="screen-game" class="hidden flex flex-col items-center space-y-8 py-4">
+            
+            <div class="w-full max-w-5xl flex flex-col md:flex-row items-center justify-between gap-6 border-b border-purple-900/40 pb-6">
+                <div class="text-center md:text-left space-y-2 flex-grow">
+                    <span class="bg-brand-green/20 text-brand-green-light border border-brand-green/30 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider inline-block">
+                        ✨ Tablero de Cartas Mágicas
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white text-glow-green">Gira, Combina y Crea</h2>
+                    <p class="text-sm text-purple-200">
+                        Pulsa cada botón para cambiar el personaje, el lugar o la acción. Si te encanta una carta, ¡asegúrala con el candado!
+                    </p>
+                </div>
+
+                <!-- Interruptor de Modo Familiar -->
+                <div class="bg-purple-950/80 border border-purple-500/20 p-4 rounded-2xl flex items-center justify-between gap-4 w-full md:w-auto md:min-w-[280px] shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-fuchsia/20 p-2 rounded-xl text-brand-fuchsia">
+                            <i class="fas fa-heart text-lg animate-pulse"></i>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-bold text-purple-100 text-xs">¿Modo Familiar?</h4>
+                            <p class="text-[10px] text-purple-300">Agrega una carta de EMOCIÓN ❤️</p>
+                        </div>
+                    </div>
+                    <button id="familyModeToggle" onclick="toggleFamilyMode()" class="w-12 h-7 flex items-center bg-purple-800 rounded-full p-1 cursor-pointer transition-colors duration-300">
+                        <div id="family-mode-knob" class="bg-white w-5 h-5 rounded-full shadow-md transform translate-x-0 transition-transform duration-300 flex items-center justify-center">
+                            <i class="fas fa-users text-[9px] text-purple-800"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fórmula de la historia actual -->
+            <div class="w-full max-w-4xl bg-purple-950/40 border border-purple-500/20 px-6 py-4 rounded-2xl text-center shadow-lg backdrop-blur-sm">
+                <span class="text-xs uppercase font-extrabold text-brand-fuchsia-light tracking-widest block mb-1">Tu fórmula mágica actual</span>
+                <p class="font-display text-lg sm:text-xl md:text-2xl text-purple-100 leading-relaxed">
+                    « <span id="formula-personaje" class="text-brand-fuchsia font-bold">Un personaje misterioso</span> 
+                    llega a <span id="formula-lugar" class="text-brand-purple-light font-bold">un increíble lugar</span> 
+                    para <span id="formula-accion" class="text-brand-green font-bold">realizar una gran aventura</span>. »
+                    <span id="formula-emocion-container" class="hidden">
+                        ¡Y se siente con mucha <span id="formula-emocion" class="text-amber-300 font-bold">Emoción</span>!
+                    </span>
+                </p>
+            </div>
+
+            <!-- Grid de Cartas Interactivas -->
+            <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
+                
+                <!-- CARTA 1: PERSONAJE -->
+                <div class="card-perspective w-full h-[360px]">
+                    <div id="card-personaje" class="card-inner relative w-full h-full rounded-[2.5rem] shadow-2xl border-2 border-brand-fuchsia shadow-neon-fuchsia bg-purple-950/80 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-brand-fuchsia/20 text-brand-fuchsia-light text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                                🎭 Personaje
+                            </span>
+                            <button onclick="toggleLock('personaje')" class="text-xl hover:scale-115 transition-transform duration-200 cursor-pointer">
+                                <i id="lock-icon-personaje" class="fas fa-lock-open text-slate-400"></i>
+                            </button>
+                        </div>
+                        <div class="flex-grow flex flex-col items-center justify-center my-4 space-y-4">
+                            <div id="ill-container-personaje" class="w-24 h-24 text-brand-fuchsia opacity-90 filter drop-shadow"></div>
+                            <div class="text-center">
+                                <h4 id="card-sub-personaje" class="text-[11px] text-brand-fuchsia-light font-bold tracking-wider uppercase mb-1">Amistad</h4>
+                                <h3 id="card-text-personaje" class="font-display text-lg text-white font-extrabold px-2 leading-snug">Un personaje</h3>
+                            </div>
+                        </div>
+                        <button onclick="rollSingleCard('personaje')" class="w-full bg-brand-fuchsia hover:bg-brand-fuchsia/80 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all duration-200 transform hover:scale-[1.02] active:scale-95 shadow-md flex items-center justify-center gap-2">
+                            <i class="fas fa-redo"></i> <span>GIRAR PERSONAJE</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARTA 2: LUGAR -->
+                <div class="card-perspective w-full h-[360px]">
+                    <div id="card-lugar" class="card-inner relative w-full h-full rounded-[2.5rem] shadow-2xl border-2 border-brand-purple shadow-neon-purple bg-purple-950/80 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-brand-purple/20 text-brand-purple-light text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                                📍 Lugar
+                            </span>
+                            <button onclick="toggleLock('lugar')" class="text-xl hover:scale-115 transition-transform duration-200 cursor-pointer">
+                                <i id="lock-icon-lugar" class="fas fa-lock-open text-slate-400"></i>
+                            </button>
+                        </div>
+                        <div class="flex-grow flex flex-col items-center justify-center my-4 space-y-4">
+                            <div id="ill-container-lugar" class="w-24 h-24 text-brand-purple-light opacity-90 filter drop-shadow"></div>
+                            <div class="text-center">
+                                <h4 id="card-sub-lugar" class="text-[11px] text-brand-purple-light font-bold tracking-wider uppercase mb-1">Fantasía</h4>
+                                <h3 id="card-text-lugar" class="font-display text-lg text-white font-extrabold px-2 leading-snug">Un hermoso lugar</h3>
+                            </div>
+                        </div>
+                        <button onclick="rollSingleCard('lugar')" class="w-full bg-brand-purple hover:bg-brand-purple-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all duration-200 transform hover:scale-[1.02] active:scale-95 shadow-md flex items-center justify-center gap-2">
+                            <i class="fas fa-redo"></i> <span>GIRAR LUGAR</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARTA 3: ACCIÓN -->
+                <div class="card-perspective w-full h-[360px]">
+                    <div id="card-accion" class="card-inner relative w-full h-full rounded-[2.5rem] shadow-2xl border-2 border-brand-green shadow-neon-green bg-purple-950/80 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-brand-green/20 text-brand-green-light text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                                ⚡ Acción
+                            </span>
+                            <button onclick="toggleLock('accion')" class="text-xl hover:scale-115 transition-transform duration-200 cursor-pointer">
+                                <i id="lock-icon-accion" class="fas fa-lock-open text-slate-400"></i>
+                            </button>
+                        </div>
+                        <div class="flex-grow flex flex-col items-center justify-center my-4 space-y-4">
+                            <div id="ill-container-accion" class="w-24 h-24 text-brand-green-light opacity-90 filter drop-shadow"></div>
+                            <div class="text-center">
+                                <h4 id="card-sub-accion" class="text-[11px] text-brand-green-light font-bold tracking-wider uppercase mb-1">Misión</h4>
+                                <h3 id="card-text-accion" class="font-display text-lg text-white font-extrabold px-2 leading-snug">Una aventura mágica</h3>
+                            </div>
+                        </div>
+                        <button onclick="rollSingleCard('accion')" class="w-full bg-brand-green hover:bg-brand-green/80 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all duration-200 transform hover:scale-[1.02] active:scale-95 shadow-md flex items-center justify-center gap-2">
+                            <i class="fas fa-redo"></i> <span>GIRAR ACCIÓN</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARTA EXTRA: EMOCIÓN (SÓLO MODO FAMILIAR) -->
+                <div id="card-emocion-wrapper" class="card-perspective w-full h-[360px] hidden md:col-span-3 md:max-w-md md:mx-auto">
+                    <div id="card-emocion" class="card-inner relative w-full h-full rounded-[2.5rem] shadow-2xl border-2 border-amber-500 shadow-amber-500/50 bg-purple-950/80 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                                ❤️ Emoción Extra
+                            </span>
+                            <button onclick="toggleLock('emocion')" class="text-xl hover:scale-115 transition-transform duration-200 cursor-pointer">
+                                <i id="lock-icon-emocion" class="fas fa-lock-open text-slate-400"></i>
+                            </button>
+                        </div>
+                        <div class="flex-grow flex flex-col items-center justify-center my-4 space-y-4">
+                            <div id="ill-container-emocion" class="w-24 h-24 text-amber-300 opacity-90 filter drop-shadow"></div>
+                            <div class="text-center">
+                                <h4 id="card-sub-emocion" class="text-[11px] text-amber-300 font-bold tracking-wider uppercase mb-1">Sentimientos</h4>
+                                <h3 id="card-text-emocion" class="font-display text-lg text-white font-extrabold px-2 leading-snug">Una gran emoción</h3>
+                            </div>
+                        </div>
+                        <button onclick="rollSingleCard('emocion')" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold py-2.5 px-4 rounded-xl transition-all duration-200 transform hover:scale-[1.02] active:scale-95 shadow-md flex items-center justify-center gap-2">
+                            <i class="fas fa-redo"></i> <span>GIRAR EMOCIÓN</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de Control del Tablero -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full pt-4">
+                <button onclick="rollAll()" class="bg-purple-900/60 border-2 border-purple-500/40 hover:border-purple-500 text-white font-bold px-6 py-3.5 rounded-2xl transition-all duration-200 flex items-center justify-center gap-3 w-full sm:w-auto transform hover:scale-[1.03] shadow-md cursor-pointer">
+                    <!-- Iconos Vectoriales Inline reemplazando los íconos genéricos anteriores -->
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-brand-purple-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                        <svg class="w-4 h-4 text-brand-fuchsia-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.02102 19.1651 5.09311 19.4005 5.04545 19.6254C4.89122 20.3533 4.96005 21.1118 5.2341 21.7854C5.3561 22.0854 5.6881 22.1854 5.94545 22.0154C6.6186 21.5704 7.39122 21.3533 8.16545 21.4154C8.38545 21.4354 8.57102 21.5704 8.66545 21.7754C9.69122 22.0154 10.8255 22 12 22Z"/>
+                            <circle cx="7.5" cy="10.5" r="1.5" fill="currentColor"/>
+                            <circle cx="11.5" cy="7.5" r="1.5" fill="currentColor"/>
+                            <circle cx="16.5" cy="9.5" r="1.5" fill="currentColor"/>
+                        </svg>
+                        <svg class="w-4 h-4 text-brand-green-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v10"/>
+                            <path d="M17 8H7a4 4 0 0 0-4 4v5a1 1 0 0 0 1 1h3a4 4 0 0 0 4-4v-1"/>
+                            <path d="M7 18v3"/>
+                            <path d="M17 18v3"/>
+                            <path d="M20 12v5a1 1 0 0 1-1 1h-2"/>
+                        </svg>
+                    </span>
+                    <span>VOLVER A TIRAR TODO</span>
+                </button>
+
+                <button onclick="goToWorkspace()" class="bg-gradient-to-r from-brand-fuchsia via-purple-600 to-brand-green hover:from-brand-fuchsia hover:to-brand-green text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl shadow-xl transition-all duration-300 flex items-center justify-center gap-3 w-full sm:w-auto transform hover:scale-105 shadow-purple-950/50 cursor-pointer">
+                    <span>CREAR MI HISTORIA</span>
+                    <i class="fas fa-magic"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 3: EL TALLER DEL ESCRITOR (Workspace) -->
+        <section id="screen-workspace" class="hidden flex flex-col items-center space-y-8 py-4">
+            <div class="text-center space-y-2">
+                <span class="bg-brand-fuchsia/20 text-brand-fuchsia-light border border-brand-fuchsia/30 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    📝 Taller del Escritor
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white text-glow">¿Cómo termina esta historia?</h2>
+                <p class="text-sm sm:text-base text-purple-200 max-w-xl mx-auto">
+                    Elige tu forma favorita de expresarte. Puedes escribir, grabar tu voz haciendo voces divertidas o dibujar una asombrosa escena en nuestro lienzo digital.
+                </p>
+            </div>
+
+            <!-- Resumen de Fórmula de Cartas -->
+            <div class="bg-purple-950/60 border border-purple-500/30 p-4 rounded-2xl max-w-4xl w-full flex items-center gap-4">
+                <div class="bg-brand-fuchsia/20 text-brand-fuchsia p-3 rounded-xl hidden sm:block">
+                    <i class="fas fa-lightbulb text-xl animate-bounce"></i>
+                </div>
+                <div class="text-left text-sm text-purple-200">
+                    <strong class="text-brand-fuchsia-light font-display">¡No lo olvides!</strong> Tu historia cuenta que:
+                    <span id="workspace-summary-text" class="italic text-white">"Cargando cartas mágicas..."</span>
+                </div>
+            </div>
+
+            <!-- Selector de Modos de Expresión -->
+            <div class="grid grid-cols-3 gap-2 w-full max-w-4xl p-1 bg-purple-950/80 border border-purple-500/20 rounded-2xl">
+                <button onclick="setWorkspaceTab('escribela')" id="tab-escribela" class="flex flex-col sm:flex-row items-center justify-center gap-2 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all duration-300 bg-brand-fuchsia text-white">
+                    <span>✍️ Escríbela</span>
+                </button>
+                <button onclick="setWorkspaceTab('grabala')" id="tab-grabala" class="flex flex-col sm:flex-row items-center justify-center gap-2 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all duration-300 text-purple-200 hover:bg-purple-900/40">
+                    <span>🎤 Grábala</span>
+                </button>
+                <button onclick="setWorkspaceTab('dibujala')" id="tab-dibujala" class="flex flex-col sm:flex-row items-center justify-center gap-2 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all duration-300 text-purple-200 hover:bg-purple-900/40">
+                    <span>🎨 Dibújala</span>
+                </button>
+            </div>
+
+            <!-- Paneles de Contenido de los Modos -->
+            <div class="w-full max-w-4xl bg-purple-950/40 border border-purple-500/30 p-6 rounded-3xl min-h-[400px] flex flex-col shadow-lg backdrop-blur-sm">
+                
+                <!-- Modo 1: ESCRÍBELA -->
+                <div id="panel-escribela" class="space-y-4 flex-grow flex flex-col justify-between">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2 space-y-3 flex flex-col">
+                            <label class="block font-display font-bold text-lg text-brand-fuchsia-light">📖 Escribe tu historia aquí</label>
+                            <textarea id="story-text-area" placeholder="Érase una vez..." class="w-full flex-grow min-h-[220px] bg-purple-950/80 border border-purple-500/30 rounded-2xl p-4 text-purple-100 text-sm focus:outline-none focus:ring-2 focus:ring-brand-fuchsia focus:border-transparent transition-all placeholder:text-purple-400" oninput="updateWordCount()"></textarea>
+                            <div class="text-right text-xs text-purple-300 font-bold">
+                                📝 Palabras escritas: <span id="wordCounter" class="text-brand-fuchsia text-sm">0</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Preguntas Guía en un Panel Lúdico -->
+                        <div class="bg-purple-950/80 border border-purple-500/20 p-5 rounded-2xl space-y-4 flex flex-col justify-center">
+                            <h4 class="font-display font-bold text-brand-green-light text-base border-b border-purple-900/50 pb-2 flex items-center gap-2">
+                                <i class="fas fa-question-circle"></i> Preguntas Guía
+                            </h4>
+                            <ul class="space-y-3 text-xs text-purple-200 list-none pl-0">
+                                <li class="flex gap-2">
+                                    <span class="text-brand-fuchsia font-bold">✨</span>
+                                    <span><strong>¿Cómo comienza?</strong> Presenta al personaje en el lugar elegido.</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="text-brand-purple-light font-bold">✨</span>
+                                    <span><strong>¿Qué problema aparece?</strong> El detonante del reto principal.</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="text-brand-green-light font-bold">✨</span>
+                                    <span><strong>¿Cómo cambia el personaje?</strong> Cómo evoluciona superando el reto.</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="text-amber-300 font-bold">✨</span>
+                                    <span><strong>¿Qué aprendieron?</strong> Una bonita lección compartida.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modo 2: GRÁBALA -->
+                <div id="panel-grabala" class="hidden flex-grow flex flex-col items-center justify-center space-y-6">
+                    <div class="text-center space-y-2">
+                        <div class="bg-brand-purple/20 p-4 rounded-full inline-block text-brand-purple-light mb-2">
+                            <i class="fas fa-microphone text-4xl animate-pulse"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-white">🎤 Grabadora de Voces Fantásticas</h4>
+                        <p class="text-xs text-purple-300 max-w-md mx-auto">
+                            ¡Usa diferentes entonaciones para dar vida a los personajes de tu cuento! Pulsa el botón para iniciar o detener.
+                        </p>
+                    </div>
+
+                    <!-- Canvas del Ecualizador de Ondas -->
+                    <div class="w-full max-w-lg bg-purple-950/80 border border-purple-500/20 rounded-2xl p-4 flex flex-col items-center justify-center h-28 relative overflow-hidden">
+                        <canvas id="mic-visualizer" class="w-full h-full block rounded-xl bg-purple-950"></canvas>
+                        <div id="mic-timer" class="absolute bottom-2 right-4 text-xs font-mono font-bold text-brand-fuchsia hidden">00:00</div>
+                        <div id="mic-status" class="absolute inset-0 flex items-center justify-center text-xs font-bold text-purple-300 pointer-events-none">
+                            La grabadora está lista para escuchar tu voz
+                        </div>
+                    </div>
+
+                    <!-- Botones de Control de Grabación -->
+                    <div class="flex items-center gap-4">
+                        <button id="btn-record-toggle" onclick="toggleRecording()" class="w-16 h-16 rounded-full bg-brand-fuchsia text-white flex items-center justify-center shadow-lg hover:bg-brand-fuchsia-light active:scale-95 transition-all duration-200 text-2xl focus:outline-none">
+                            <i id="record-icon" class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+
+                    <!-- Reproductor del Cuento Grabado -->
+                    <div id="audio-playback-container" class="hidden w-full max-w-md bg-purple-900/30 border border-purple-500/20 px-4 py-3 rounded-2xl flex items-center gap-4">
+                        <button id="btn-audio-play" onclick="playRecordedAudio()" class="bg-brand-green text-white p-3 rounded-full hover:bg-brand-green-light active:scale-95 transition-all">
+                            <i id="play-audio-icon" class="fas fa-play"></i>
+                        </button>
+                        <div class="flex-grow">
+                            <div class="text-xs font-bold text-white mb-1">📻 Tu cuento grabado</div>
+                            <div class="h-1.5 w-full bg-purple-950 rounded-full overflow-hidden">
+                                <div id="audio-progress" class="h-full bg-brand-green w-0 transition-all duration-100"></div>
+                            </div>
+                        </div>
+                        <button onclick="deleteRecordedAudio()" class="text-purple-400 hover:text-brand-fuchsia text-sm p-2 transition-colors">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel de Pizarra Interactiva (Modo 3: DIBÚJALA) -->
+                <div id="panel-dibujala" class="hidden flex-grow flex flex-col md:flex-row gap-6">
+                    <!-- Caja de Herramientas de Dibujo Expandida -->
+                    <div class="w-full md:w-56 bg-purple-950/80 border border-purple-500/20 p-4 rounded-2xl flex md:flex-col justify-around md:justify-start gap-4">
+                        
+                        <!-- Caja de Herramientas de Figuras y Estampas -->
+                        <div class="space-y-2 md:w-full">
+                            <label class="block text-[10px] uppercase font-extrabold text-purple-300 tracking-wider">Herramientas</label>
+                            <div class="grid grid-cols-5 gap-1.5">
+                                <button onclick="setTool('brush')" id="tool-brush" class="py-2 rounded-lg bg-brand-fuchsia text-white transition-all text-xs flex flex-col items-center justify-center gap-0.5 hover:scale-105" title="Dibujo Libre">
+                                    <span>✏️</span>
+                                    <span class="text-[8px] font-bold">Pincel</span>
+                                </button>
+                                <button onclick="setTool('line')" id="tool-line" class="py-2 rounded-lg bg-purple-900/60 text-purple-200 transition-all text-xs flex flex-col items-center justify-center gap-0.5 hover:scale-105" title="Línea Recta">
+                                    <span>📏</span>
+                                    <span class="text-[8px] font-bold">Línea</span>
+                                </button>
+                                <button onclick="setTool('rect')" id="tool-rect" class="py-2 rounded-lg bg-purple-900/60 text-purple-200 transition-all text-xs flex flex-col items-center justify-center gap-0.5 hover:scale-105" title="Rectángulo">
+                                    <span>⬜</span>
+                                    <span class="text-[8px] font-bold">Rect</span>
+                                </button>
+                                <button onclick="setTool('circle')" id="tool-circle" class="py-2 rounded-lg bg-purple-900/60 text-purple-200 transition-all text-xs flex flex-col items-center justify-center gap-0.5 hover:scale-105" title="Círculo">
+                                    <span>⚪</span>
+                                    <span class="text-[8px] font-bold">Círc</span>
+                                </button>
+                                <button onclick="setTool('stamp')" id="tool-stamp" class="py-2 rounded-lg bg-purple-900/60 text-purple-200 transition-all text-xs flex flex-col items-center justify-center gap-0.5 hover:scale-105" title="Estampar Stickers">
+                                    <span>⭐</span>
+                                    <span class="text-[8px] font-bold">Stmp</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Selector Subpanel de Estampas Expandido -->
+                        <div id="stamp-selector-panel" class="space-y-1 md:w-full hidden border-t border-purple-900/40 pt-2">
+                            <label class="block text-[9px] uppercase font-extrabold text-amber-400 tracking-wider">Estampas e Historias</label>
+                            <div class="grid grid-cols-5 gap-1.5 bg-[#120521] p-1.5 rounded-xl border border-purple-500/20 max-h-48 overflow-y-auto text-center">
+                                <!-- Personajes Fantásticos -->
+                                <button onclick="setStamp('🧚', 'stamp-btn-hada')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-hada" title="Hada">🧚</button>
+                                <button onclick="setStamp('🧝', 'stamp-btn-duende')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-duende" title="Duende">🧝</button>
+                                <button onclick="setStamp('🧙‍♀️', 'stamp-btn-bruja')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-bruja" title="Bruja">🧙‍♀️</button>
+                                <button onclick="setStamp('👾', 'stamp-btn-monster')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-monster" title="Monstruo de Colores">👾</button>
+                                <button onclick="setStamp('👹', 'stamp-btn-mostruo-rojo')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-mostruo-rojo" title="Monstruo Enojado">👹</button>
+                                
+                                <!-- Familia y Niños -->
+                                <button onclick="setStamp('👩', 'stamp-btn-mama')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-mama" title="Mamá">👩</button>
+                                <button onclick="setStamp('👨', 'stamp-btn-papa')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-papa" title="Papá">👨</button>
+                                <button onclick="setStamp('👦', 'stamp-btn-nino')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-nino" title="Niño">👦</button>
+                                <button onclick="setStamp('👧', 'stamp-btn-nina')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-nina" title="Niña">👧</button>
+                                <button onclick="setStamp('👶', 'stamp-btn-bebe')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-bebe" title="Bebé">👶</button>
+
+                                <!-- Lugares y Naturaleza -->
+                                <button onclick="setStamp('⛰️', 'stamp-btn-montanas')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-montanas" title="Montañas">⛰️</button>
+                                <button onclick="setStamp('🏞️', 'stamp-btn-rio')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-rio" title="Río">🏞️</button>
+                                <button onclick="setStamp('🏰', 'stamp-btn-castillo')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-castillo" title="Castillo">🏰</button>
+                                <button onclick="setStamp('🌳', 'stamp-btn-forest')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-forest" title="Bosque">🌳</button>
+                                <button onclick="setStamp('🏠', 'stamp-btn-home')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-home" title="Hogar / Casa">🏠</button>
+
+                                <!-- Animales -->
+                                <button onclick="setStamp('🐹', 'stamp-btn-hamster')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-hamster" title="Hámster">🐹</button>
+                                <button onclick="setStamp('🐷', 'stamp-btn-pig')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-pig" title="Cerdito">🐷</button>
+                                <button onclick="setStamp('🐰', 'stamp-btn-rabbit')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-rabbit" title="Conejo curioso">🐰</button>
+                                <button onclick="setStamp('🐨', 'stamp-btn-opossum')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-opossum" title="Zarigüeya">🐨</button>
+                                
+                                <!-- Emociones -->
+                                <button onclick="setStamp('😊', 'stamp-btn-emocion-alegre')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-emocion-alegre" title="Alegría">😊</button>
+                                <button onclick="setStamp('😢', 'stamp-btn-emocion-triste')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-emocion-triste" title="Tristeza">😢</button>
+                                <button onclick="setStamp('😡', 'stamp-btn-emocion-enojo')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-emocion-enojo" title="Enojo">😡</button>
+                                <button onclick="setStamp('😱', 'stamp-btn-emocion-miedo')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-emocion-miedo" title="Miedo">😱</button>
+                                <button onclick="setStamp('😌', 'stamp-btn-emocion-calma')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-emocion-calma" title="Calma">😌</button>
+
+                                <!-- Extras Mágicos -->
+                                <button onclick="setStamp('⭐', 'stamp-btn-star')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-star" title="Estrella">⭐</button>
+                                <button onclick="setStamp('❤️', 'stamp-btn-heart')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-heart" title="Amor / Corazón">❤️</button>
+                                <button onclick="setStamp('🌈', 'stamp-btn-rainbow')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-rainbow" title="Arcoíris">🌈</button>
+                                <button onclick="setStamp('👑', 'stamp-btn-crown')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-crown" title="Corona">👑</button>
+                                <button onclick="setStamp('✉️', 'stamp-btn-letter')" class="text-xl hover:scale-125 transition-transform p-1 rounded-lg" id="stamp-btn-letter" title="Carta">✉️</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 md:w-full">
+                            <label class="block text-[10px] uppercase font-extrabold text-purple-300 tracking-wider">Paleta mágica</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button onclick="setDrawColor('#db2777')" class="w-7 h-7 rounded-full bg-brand-fuchsia border-2 border-transparent transition-all scale-110" id="color-db2777"></button>
+                                <button onclick="setDrawColor('#10b981')" class="w-7 h-7 rounded-full bg-brand-green border-2 border-transparent transition-all" id="color-10b981"></button>
+                                <button onclick="setDrawColor('#6d28d9')" class="w-7 h-7 rounded-full bg-brand-purple border-2 border-transparent transition-all" id="color-6d28d9"></button>
+                                <button onclick="setDrawColor('#f59e0b')" class="w-7 h-7 rounded-full bg-amber-500 border-2 border-transparent transition-all" id="color-f59e0b"></button>
+                                <button onclick="setDrawColor('#3b82f6')" class="w-7 h-7 rounded-full bg-blue-500 border-2 border-transparent transition-all" id="color-3b82f6"></button>
+                                <button onclick="setDrawColor('#ef4444')" class="w-7 h-7 rounded-full bg-red-500 border-2 border-transparent transition-all" id="color-ef4444"></button>
+                                <button onclick="setDrawColor('#ffffff')" class="w-7 h-7 rounded-full bg-white border border-slate-300 transition-all" id="color-ffffff"></button>
+                                <button onclick="setDrawColor('#150924')" class="w-7 h-7 rounded-full bg-[#150924] border border-purple-500/30 flex items-center justify-center transition-all" title="Borrador" id="color-150924">
+                                    <i class="fas fa-eraser text-[10px] text-purple-300"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 md:w-full">
+                            <label class="block text-[10px] uppercase font-extrabold text-purple-300 tracking-wider">Tamaño de trazo / estampa</label>
+                            <input type="range" min="2" max="24" value="8" id="brush-slider" oninput="setBrushWidth(this.value)" class="w-full h-1.5 bg-purple-950 rounded-lg appearance-none cursor-pointer accent-brand-fuchsia">
+                            <div class="text-[10px] text-right text-purple-300 font-bold"><span id="brush-val">8</span> px</div>
+                        </div>
+
+                        <button onclick="clearCanvas()" class="w-full bg-purple-900/60 hover:bg-purple-900 border border-purple-500/30 text-[11px] font-bold py-2 px-3 rounded-xl transition-all duration-200 text-white flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fas fa-trash-can"></i> <span>LIMPIAR PANTALLA</span>
+                        </button>
+                    </div>
+
+                    <!-- Lienzo de Dibujo Adaptativo -->
+                    <div class="flex-grow flex flex-col space-y-2">
+                        <label class="block font-display font-bold text-lg text-brand-green-light">🎨 Pizarra Mágica</label>
+                        <div id="canvas-container" class="w-full h-80 md:h-[350px] bg-purple-950 rounded-2xl overflow-hidden border border-purple-500/30 relative">
+                            <canvas id="drawing-canvas" class="absolute inset-0 block w-full h-full cursor-crosshair"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botones de Envío y Guardado del Taller -->
+            <div class="w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+                <button onclick="goToGame()" class="bg-purple-950 hover:bg-purple-900 text-purple-300 font-bold px-6 py-3.5 rounded-2xl transition-all flex items-center justify-center gap-2 w-full sm:w-auto border border-purple-800/40 cursor-pointer">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>VOLVER A TIRAR CARTAS</span>
+                </button>
+
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                    <!-- Nombre del Niño Autor -->
+                    <input type="text" id="author-name-input" placeholder="Tu Nombre de Autor/a ✨" class="bg-purple-950/80 border border-purple-500/30 px-5 py-3.5 rounded-2xl text-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent min-w-[200px]">
+
+                    <button onclick="compileStoryBook()" class="bg-gradient-to-r from-brand-green via-emerald-600 to-teal-500 hover:from-brand-green hover:to-teal-500 text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl shadow-xl transition-all duration-300 flex items-center justify-center gap-3 w-full sm:w-auto transform hover:scale-105 shadow-green-950/50 cursor-pointer">
+                        <span>✨ VER PORTADA DE ORO</span>
+                        <i class="fas fa-book-sparkles"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANTALLA 4: EXPOSICIÓN DE LA PORTADA DE ORO -->
+        <section id="screen-cover" class="hidden flex flex-col items-center space-y-8 py-4">
+            <div class="text-center space-y-2">
+                <span class="bg-brand-green/20 text-brand-green-light border border-brand-green/30 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    🏆 ¡Historia Registrada con Éxito!
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white text-glow-green">¡Tu obra de arte está completa!</h2>
+                <p class="text-sm sm:text-base text-purple-200 max-w-lg mx-auto">
+                    Mira la hermosa portada de libro física que has creado gracias a tu enorme poder creativo e imaginación.
+                </p>
+            </div>
+
+            <!-- Contenedor del Libro 3D -->
+            <div class="w-full max-w-xl bg-purple-950/40 border border-purple-500/20 p-8 rounded-3xl flex flex-col items-center justify-center shadow-2xl backdrop-blur-sm relative overflow-hidden">
+                <div class="absolute -inset-10 bg-gradient-to-tr from-amber-500/10 via-transparent to-brand-fuchsia/10 blur-xl"></div>
+                
+                <!-- Portada del Libro Físico Infantil -->
+                <div id="book-physical-cover" class="relative z-10 w-72 h-[420px] rounded-r-3xl rounded-l-md border-l-[10px] border-amber-600 bg-gradient-to-br from-brand-purple-dark via-purple-950 to-[#0e051a] p-6 flex flex-col justify-between shadow-2xl overflow-hidden group">
+                    <div class="absolute inset-2.5 border border-amber-500/40 rounded-r-2xl pointer-events-none"></div>
+                    <div class="absolute inset-3 border-2 border-amber-500/20 rounded-r-xl pointer-events-none"></div>
+
+                    <div class="text-center space-y-1 mt-2">
+                        <span class="text-[9px] uppercase font-extrabold text-amber-400 tracking-widest block">EDICIÓN DE ORO LITERARIA</span>
+                        <h4 class="font-display text-xs text-brand-fuchsia-light font-bold">TRAMA EN JUEGOS</h4>
+                    </div>
+
+                    <!-- Ilustración o Dibujo del Niño en la Portada -->
+                    <div class="w-full h-44 bg-[#150924]/80 border border-amber-500/30 rounded-xl overflow-hidden relative shadow-inner flex items-center justify-center">
+                        <img id="cover-dynamic-image" class="w-full h-full object-cover hidden" alt="Ilustración del cuento">
+                        <div id="cover-fallback-icon" class="flex flex-col items-center justify-center text-amber-500/80 space-y-2">
+                            <i class="fas fa-feather-pointed text-4xl animate-pulse"></i>
+                            <span class="text-[9px] uppercase font-bold tracking-wider text-purple-300">Cuento Ilustrado</span>
+                        </div>
+                    </div>
+
+                    <!-- Título Dinámico e Informativo del Libro -->
+                    <div class="text-center px-2 space-y-1.5 mb-2">
+                        <h3 id="book-title-display" class="font-display font-extrabold text-base leading-snug text-white line-clamp-2 uppercase tracking-wide">
+                            Las aventuras locas
+                        </h3>
+                        <div class="h-0.5 w-16 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto"></div>
+                        <p class="text-slate-300 font-bold text-[10px]">
+                            ESCRITO POR: <span id="book-author-display" class="text-brand-green-light">Pequeño Creador</span>
+                        </p>
+                    </div>
+
+                    <!-- Sello de Medalla Dorado -->
+                    <div class="absolute bottom-3 right-4 bg-amber-500 text-[#120521] w-10 h-10 rounded-full shadow-lg flex items-center justify-center font-display font-bold text-[9px] tracking-widest uppercase border-2 border-white transform rotate-12">
+                        ✨ 100%
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Habilidades Blandas Usadas -->
+            <div class="w-full max-w-xl bg-purple-950/80 border border-purple-500/20 p-6 rounded-2xl text-center shadow-lg">
+                <h4 class="font-display text-lg text-amber-400 font-bold mb-4 flex items-center justify-center gap-2">
+                    <i class="fas fa-award"></i> Habilidades Blandas Usadas
+                </h4>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <span class="bg-purple-900/40 border border-purple-500/30 text-brand-fuchsia-light font-bold text-xs px-4 py-2 rounded-full flex items-center gap-1.5 shadow-md">
+                        <i class="fas fa-lightbulb"></i> Creatividad
+                    </span>
+                    <span class="bg-purple-900/40 border border-purple-500/30 text-brand-purple-light font-bold text-xs px-4 py-2 rounded-full flex items-center gap-1.5 shadow-md">
+                        <i class="fas fa-paper-plane"></i> Comunicación
+                    </span>
+                    <span class="bg-purple-900/40 border border-purple-500/30 text-brand-green-light font-bold text-xs px-4 py-2 rounded-full flex items-center gap-1.5 shadow-md">
+                        <i class="fas fa-compass"></i> Imaginación
+                    </span>
+                    <span class="bg-purple-900/40 border border-purple-500/30 text-amber-400 font-bold text-xs px-4 py-2 rounded-full flex items-center gap-1.5 shadow-md">
+                        <i class="fas fa-puzzle-piece"></i> Resolución de problemas
+                    </span>
+                    <span class="bg-purple-900/40 border border-purple-500/30 text-teal-400 font-bold text-xs px-4 py-2 rounded-full flex items-center gap-1.5 shadow-md">
+                        <i class="fas fa-heart"></i> Empatía
+                    </span>
+                </div>
+            </div>
+
+            <!-- Banner Especial Conexión con el Podcast -->
+            <div class="w-full max-w-xl bg-purple-950/40 border-2 border-brand-fuchsia/40 p-6 rounded-3xl shadow-xl flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left relative overflow-hidden backdrop-blur-md">
+                <div class="absolute -right-12 -bottom-12 w-28 h-28 bg-brand-fuchsia/10 rounded-full blur-xl pointer-events-none"></div>
+                <div class="bg-gradient-to-tr from-brand-fuchsia to-purple-600 p-4 rounded-full text-white shadow-lg relative z-10 animate-pulse">
+                    <i class="fas fa-headphones text-3xl"></i>
+                </div>
+                <div class="space-y-1.5 flex-grow relative z-10">
+                    <h4 class="font-display font-extrabold text-lg text-white">🎧 ¿Quieres escuchar otra historia?</h4>
+                    <p class="text-xs text-purple-200">
+                        No detengas la magia. Escucha un fantástico episodio de nuestro podcast oficial <strong class="text-brand-fuchsia-light">"Cuéntame un cuento"</strong> y sigue soñando en grande.
+                    </p>
+                    <a href="https://open.spotify.com/show/0m773DG8qpucjNAScNIR5Z" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-brand-green hover:text-brand-green-light font-bold mt-1.5 transition-colors">
+                        <span>Escuchar Episodio Ahora</span> <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Botones de Acción de Portada -->
+            <div class="flex items-center justify-center gap-4 w-full pt-4">
+                <button onclick="restartGame()" class="bg-gradient-to-r from-brand-fuchsia via-purple-600 to-brand-green hover:from-brand-fuchsia hover:to-brand-green text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl shadow-xl transition-all duration-300 flex items-center justify-center gap-2 w-full sm:w-auto transform hover:scale-105 shadow-purple-950/50 cursor-pointer">
+                    <span>JUGAR OTRA VEZ</span>
+                    <i class="fas fa-rotate-left"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL LÚDICO INTERACTIVO -->
+    <div id="interactive-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/80 backdrop-blur-md">
+        <div class="bg-[#1b0e30] border-2 border-brand-purple rounded-[2.5rem] w-full max-w-2xl overflow-hidden shadow-2xl relative flex flex-col">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-purple-900/40 flex justify-between items-center bg-purple-950/50">
+                <h3 id="modal-title" class="font-display font-bold text-2xl text-white text-glow">Biblioteca de Cuentos</h3>
+                <button onclick="closeModal()" class="text-purple-300 hover:text-white text-2xl cursor-pointer w-10 h-10 flex items-center justify-center bg-purple-900/40 rounded-full">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div id="modal-body" class="p-6 overflow-y-auto max-h-[70vh] space-y-4">
+                <!-- Se inyecta por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto px-6 py-4 border-t border-purple-900/40 bg-purple-950/20 text-center text-xs text-purple-300">
+        <p>© 2026 ARMA TU CUENTO – Trama en Juegos. Todos los derechos reservados. Diseñado para pequeños creadores de historias.</p>
+    </footer>
+
+    <script>
+        // Base de datos de cuentos recomendados corregida
+        const CUENTOS_COMPARTIR = [
+            {
+                title: "El libro de los cerdos",
+                author: "Anthony Browne",
+                desc: "El señor de la Cerda y sus hijos nunca ayudan en casa, dejando todo el peso del hogar sobre la mamá. Un día ella decide marcharse con una peculiar nota. Un clásico imprescindible sobre el trabajo en equipo, la corresponsabilidad y el amor familiar.",
+                icon: "fa-piggy-bank",
+                color: "text-amber-400 bg-amber-400/10 border-amber-500/20"
+            },
+            {
+                title: "A veces mamá tiene truenos en la cabeza",
+                author: "Beatriz Taboada",
+                desc: "Un precioso álbum ilustrado que nos enseña cómo las emociones van cambiando como el clima: a veces mamá tiene truenos, lluvia en los ojos, o un sol brillante de alegría. Ideal para comprender y validar las emociones en familia.",
+                icon: "fa-cloud-bolt",
+                color: "text-blue-400 bg-blue-400/10 border-blue-500/20"
+            },
+            {
+                title: "El punto",
+                author: "Peter H. Reynolds",
+                desc: "Vashti cree que no sabe dibujar, pero su maestra la invita a hacer una simple marca: un punto. Ese pequeño punto se convertirá en el inicio de un viaje asombroso de confianza, creatividad y autoaceptación.",
+                icon: "fa-circle-dot",
+                color: "text-emerald-400 bg-emerald-400/10 border-emerald-500/20"
+            },
+            {
+                title: "Lo que construiremos",
+                author: "Oliver Jeffers",
+                desc: "Un emotivo relato sobre un padre y su hija que planean su futuro juntos: construirán un hogar, un lugar seguro para refugiarse, herramientas para reparar lo que se rompa y amor para sanar. Un cuento repleto de ternura y unión.",
+                icon: "fa-hammer",
+                color: "text-purple-400 bg-purple-400/10 border-purple-500/20"
+            },
+            {
+                title: "El monstruo de colores",
+                author: "Anna Llenas",
+                desc: "Un entrañable monstruo que se encuentra confundido con sus emociones. A través de colores, aprenderá a identificar la alegría (amarillo), la tristeza (azul), el enojo (rojo), el miedo (negro) y la calma (verde).",
+                icon: "fa-face-laugh-beam",
+                color: "text-yellow-400 bg-yellow-400/10 border-yellow-500/20"
+            },
+            {
+                title: "Pepe, no te rías",
+                author: "Keiko Kasza",
+                desc: "La mamá de la pequeña zarigüeya Pepe intenta enseñarle la lección más importante para sobrevivir: ¡hacerse el muerto! Pero Pepe no puede parar de reír. Una historia divertidísima sobre el juego y el amor.",
+                icon: "fa-face-grin-squint-tears",
+                color: "text-pink-400 bg-pink-400/10 border-pink-500/20"
+            },
+            {
+                title: "Niña Bonita",
+                author: "Ana Maria Machado",
+                desc: "Un conejo blanco queda fascinado por la hermosa piel oscura de una niña que decide hacer de todo para tener ese mismo color. Una preciosa lección de diversidad y autoestima familiar.",
+                icon: "fa-child-dress",
+                color: "text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-500/20"
+            },
+            {
+                title: "Tito y Pepita",
+                author: "Amalia Low",
+                desc: "Dos hámsters vecinos se detestan y se envían poemas graciosos de desprecio, hasta que un día un peligro acecha a uno de ellos y descubren que la verdadera amistad surge cuando aprendemos a escucharnos.",
+                icon: "fa-envelope-open-text",
+                color: "text-teal-400 bg-teal-400/10 border-teal-500/20"
+            },
+            {
+                title: "Choco encuentra una mamá",
+                author: "Keiko Kasza",
+                desc: "Choco busca desesperadamente una mamá que se le parezca, pero se topa con la señora Oso, quien lo acoge y abraza sin importar las diferencias físicas. Un precioso canto sobre la adopción y el amor familiar.",
+                icon: "fa-kiwi-bird",
+                color: "text-orange-400 bg-orange-400/10 border-orange-500/20"
+            },
+            {
+                title: "La peor señora del mundo",
+                author: "Francisco Hinojosa",
+                desc: "En Turambul vivía una señora que hacía la vida imposible a todos con sus divertidas maldades. Hasta que un día, los ingeniosos habitantes logran darle la vuelta a sus castigos mediante la astucia y el humor.",
+                icon: "fa-mask",
+                color: "text-red-400 bg-red-400/10 border-red-500/20"
+            }
+        ];
+
+        // Base de datos de juegos de mesa recomendados
+        const JUEGOS_COMPARTIR = [
+            {
+                title: "Rafliy",
+                desc: "Un juego de agilidad visual donde debes ser el más rápido en encontrar el único símbolo coincidente entre dos cartas. ¡Risas y reflejos rápidos garantizados para todas las edades!",
+                badge: "Agilidad Visual",
+                icon: "fa-eye",
+                color: "border-fuchsia-500/40 text-brand-fuchsia"
+            },
+            {
+                title: "El monstruo de colores (Juego de Mesa)",
+                desc: "Un precioso juego cooperativo de mesa donde los jugadores ayudan al tierno monstruo a ordenar sus sentimientos en los frascos correctos.",
+                badge: "Educación Emocional",
+                icon: "fa-puzzle-piece",
+                color: "border-green-500/40 text-brand-green"
+            },
+            {
+                title: "Cubos de historias (Story Cubes)",
+                desc: "Nueve dados con pequeños iconos que detonan una cantidad infinita de historias. ¡Ideal para potenciar la oratoria y creatividad sin límites!",
+                badge: "Narración Creativa",
+                icon: "fa-dice",
+                color: "border-purple-500/40 text-brand-purple-light"
+            },
+            {
+                title: "Match Math (Mact Math)",
+                desc: "El emocionante reto de rompecabezas numéricos y de patrones geométricos donde ejercitarás tu lógica y razonamiento de forma divertida.",
+                badge: "Razonamiento Lógico",
+                icon: "fa-calculator",
+                color: "border-amber-500/40 text-amber-400"
+            }
+        ];
+
+        const PERSONAJES = [
+            { text: "Una mamá que siempre tiene prisa", sub: "La familia de la cerda", category: "familia" },
+            { text: "Un papá distraído", sub: "La familia de la cerda", category: "familia" },
+            { text: "Una familia que necesita trabajar en equipo", sub: "La familia de la cerda", category: "familia" },
+            { text: "Una niña que quiere cambiar las reglas de la casa", sub: "La familia de la cerda", category: "familia" },
+            { text: "Un niño que descubre algo importante", sub: "La familia de la cerda", category: "familia" },
+            { text: "Un hermano que nunca ayuda", sub: "La familia de la cerda", category: "familia" },
+            { text: "Una abuela aventurera", sub: "La familia de la cerda", category: "familia" },
+            { text: "Dos mejores amigos", sub: "Tito y Pepita", category: "amistad" },
+            { text: "Un niño que tiene una idea loca", sub: "Tito y Pepita", category: "amistad" },
+            { text: "Una niña muy curiosa", sub: "Tito y Pepita", category: "amistad" },
+            { text: "Un vecino misterioso", sub: "Tito y Pepita", category: "amistad" },
+            { text: "Una amiga que siempre pregunta “¿por qué?”", sub: "Tito y Pepita", category: "amistad" },
+            { text: "Un compañero tímido", sub: "Tito y Pepita", category: "amistad" },
+            { text: "Un grupo de exploradores", sub: "Tito y Pepita", category: "amistad" },
+            { text: "El guardián de las emociones", sub: "El monstruo de colores", category: "emociones" },
+            { text: "Una niña con emociones revueltas", sub: "El monstruo de colores", category: "emociones" },
+            { text: "Un monstruo que cambia de color", sub: "El monstruo de colores", category: "emociones" },
+            { text: "El coleccionista de sentimientos", sub: "El monstruo de colores", category: "emociones" },
+            { text: "Un personaje que perdió la alegría", sub: "El monstruo de colores", category: "emociones" },
+            { text: "Un amigo que no entiende lo que siente", sub: "El monstruo de colores", category: "emociones" },
+            { text: "El cuidador de los truenos interiores", sub: "El monstruo de colores", category: "emociones" },
+            { text: "Un niño que no puede dejar de reír", sub: "Pepe, no te rías", category: "humor" },
+            { text: "Una niña muy seria", sub: "Pepe, no te rías", category: "humor" },
+            { text: "El maestro de las caras raras", sub: "Pepe, no te rías", category: "humor" },
+            { text: "Un personaje que convierte todo en juego", sub: "Pepe, no te rías", category: "humor" },
+            { text: "Un amigo que cuenta chistes malos", sub: "Pepe, no te rías", category: "humor" },
+            { text: "Un inventor de risas", sub: "Pepe, no te rías", category: "humor" },
+            { text: "Una niña orgullosa de ser diferente", sub: "Niña Bonita", category: "autoestima" },
+            { text: "Un conejo muy curioso", sub: "Niña Bonita", category: "autoestima" },
+            { text: "Un personaje que busca parecerse a otros", sub: "Niña Bonita", category: "autoestima" },
+            { text: "Una exploradora de colores", sub: "Niña Bonita", category: "autoestima" },
+            { text: "Un niño que aprende a verse distinto", sub: "Niña Bonita", category: "autoestima" },
+            { text: "Una guardiana de historias familiares", sub: "Niña Bonita", category: "autoestima" }
+        ];
+
+        const LUGARES = [
+            { text: "Una casa donde nadie recoge nada", sub: "Lugar Cotidiano", category: "cotidiano" },
+            { text: "La cocina de las recetas imposibles", sub: "Lugar Cotidiano", category: "cotidiano" },
+            { text: "Una habitación llena de secretos", sub: "Lugar Cotidiano", category: "cotidiano" },
+            { text: "El patio de los descubrimientos", sub: "Lugar Cotidiano", category: "cotidiano" },
+            { text: "El barrio de las puertas abiertas", sub: "Lugar Cotidiano", category: "cotidiano" },
+            { text: "El bosque de los colores perdidos", sub: "Lugar Emocional", category: "emocional" },
+            { text: "La montaña de la calma", sub: "Lugar Emocional", category: "emocional" },
+            { text: "La cueva de los truenos", sub: "Lugar Emocional", category: "emocional" },
+            { text: "El río de las emociones", sub: "Lugar Emocional", category: "emocional" },
+            { text: "El jardín de las palabras bonitas", sub: "Lugar Emocional", category: "emocional" },
+            { text: "La biblioteca escondida", sub: "Lugar de Juego", category: "juego" },
+            { text: "El parque de los desafíos", sub: "Lugar de Juego", category: "juego" },
+            { text: "La casa construida con almohadas", sub: "Lugar de Juego", category: "juego" },
+            { text: "La isla de las reglas inventadas", sub: "Lugar de Juego", category: "juego" },
+            { text: "El laboratorio de cuentos", sub: "Lugar de Juego", category: "juego" },
+            { text: "La ciudad donde todos se parecen", sub: "Lugar Fantástico", category: "fantastico" },
+            { text: "El castillo de las mil risas", sub: "Lugar Fantástico", category: "fantastico" },
+            { text: "El mercado de las emociones", sub: "Lugar Fantástico", category: "fantastico" },
+            { text: "El tren que lleva a otros cuentos", sub: "Lugar Fantástico", category: "fantastico" },
+            { text: "La nube de las historias olvidadas", sub: "Lugar Fantástico", category: "fantastico" }
+        ];
+
+        const ACCIONES = [
+            { text: "descubrir por qué todos están molestos", sub: "Misión: Resolver", category: "resolver" },
+            { text: "encontrar algo que desapareció", sub: "Misión: Resolver", category: "resolver" },
+            { text: "organizar el lugar antes del anochecer", sub: "Misión: Resolver", category: "resolver" },
+            { text: "resolver un misterio familiar", sub: "Misión: Resolver", category: "resolver" },
+            { text: "recuperar un color perdido", sub: "Misión: Resolver", category: "resolver" },
+            { text: "inventar una nueva regla", sub: "Misión: Crear", category: "crear" },
+            { text: "construir una máquina imposible", sub: "Misión: Crear", category: "crear" },
+            { text: "crear un mapa secreto", sub: "Misión: Crear", category: "crear" },
+            { text: "diseñar una casa diferente", sub: "Misión: Crear", category: "crear" },
+            { text: "escribir una carta inesperada", sub: "Misión: Crear", category: "crear" },
+            { text: "ayudar a alguien a entender lo que siente", sub: "Misión: Conectar", category: "conectar" },
+            { text: "aprender a pedir ayuda", sub: "Misión: Conectar", category: "conectar" },
+            { text: "compartir un recuerdo importante", sub: "Misión: Conectar", category: "conectar" },
+            { text: "descubrir qué hace feliz a otro", sub: "Misión: Conectar", category: "conectar" },
+            { text: "transformar el enojo en algo nuevo", sub: "Misión: Conectar", category: "conectar" },
+            { text: "superar tres pruebas", sub: "Misión: Jugar", category: "jugar" },
+            { text: "hacer reír a alguien muy serio", sub: "Misión: Jugar", category: "jugar" },
+            { text: "inventar un juego nuevo", sub: "Misión: Jugar", category: "jugar" },
+            { text: "convencer al grupo de trabajar juntos", sub: "Misión: Jugar", category: "jugar" },
+            { text: "encontrar un tesoro escondido", sub: "Misión: Jugar", category: "jugar" }
+        ];
+
+        const EMOCIONES = [
+            { text: "Alegría brillante", sub: "Emoción familiar", category: "alegria" },
+            { text: "Miedo divertido", sub: "Emoción familiar", category: "miedo" },
+            { text: "Enojo de fuego", sub: "Emoción familiar", category: "enojo" },
+            { text: "Tristeza de lluvia", sub: "Emoción familiar", category: "tristeza" },
+            { text: "Sorpresa de estrella", sub: "Emoción familiar", category: "sorpresa" },
+            { text: "Calma de hoja", sub: "Emoción familiar", category: "calma" }
+        ];
+
+        // --- ESTADO GLOBAL ---
+        let currentScreen = "welcome";
+        let familyMode = false;
+        let lockedCards = { personaje: false, lugar: false, accion: false, emocion: false };
+        let selectedCards = { personaje: null, lugar: null, accion: null, emocion: null };
+        let countHistoryCreated = 142;
+
+        // Herramientas de Dibujo y Grabación
+        let activeWorkspaceTab = "escribela";
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let brushColor = "#db2777";
+        let brushWidth = 8;
+        
+        let currentTool = "brush"; // 'brush', 'line', 'rect', 'circle', 'stamp'
+        let currentStamp = "⭐";
+        let canvasBackup = null;
+        let startX = 0;
+        let startY = 0;
+        let audioUrl = null;
+        let playbackAudio = null;
+        let recordTimer = null;
+        let recordSeconds = 0;
+
+        // Analizador de Audio
+        let audioCtx = null;
+        let analyser = null;
+        let dataArray = null;
+        let visualizerId = null;
+
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = ctx.currentTime;
+
+                if (type === 'click') {
+                    // --- SALTO CORTO RETRO / POP DE YOSHI ---
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.type = 'triangle'; // Onda triángulo para simular la calidez de 8/16 bits
+                    osc.frequency.setValueAtTime(350, now);
+                    osc.frequency.exponentialRampToValueAtTime(750, now + 0.08); // Barrido veloz hacia arriba
+                    
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'magic') {
+                    // --- ARPEGIO CASCADA DE MONEDAS RETRO ---
+                    const notes = [987.77, 1318.51, 1567.98, 2093.00]; // Si5, Mi6, Sol6, Do7
+                    notes.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.type = 'sine';
+                        const noteStart = now + (i * 0.06); // Notas sucesivas muy rápidas
+                        
+                        osc.frequency.setValueAtTime(freq, noteStart);
+                        
+                        gain.gain.setValueAtTime(0, noteStart);
+                        gain.gain.linearRampToValueAtTime(0.12, noteStart + 0.01);
+                        gain.gain.exponentialRampToValueAtTime(0.001, noteStart + 0.12);
+                        
+                        osc.start(noteStart);
+                        osc.stop(noteStart + 0.15);
+                    });
+                } else if (type === 'card') {
+                    // --- MONEDA CLÁSICA DE MARIO BROS ---
+                    const osc1 = ctx.createOscillator();
+                    const gain1 = ctx.createGain();
+                    osc1.connect(gain1);
+                    gain1.connect(ctx.destination);
+                    
+                    osc1.type = 'sine';
+                    // Nota 1: Si5 (987.77 Hz) por un instante rápido
+                    osc1.frequency.setValueAtTime(987.77, now);
+                    // Nota 2: Mi6 (1318.51 Hz) sostenida
+                    osc1.frequency.setValueAtTime(1318.51, now + 0.06);
+                    
+                    gain1.gain.setValueAtTime(0.12, now);
+                    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    
+                    osc1.start(now);
+                    osc1.stop(now + 0.26);
+                } else if (type === 'fanfare') {
+                    // --- EL ICÓNICO SONIDO "1-UP" DE MARIO (Vida Extra) ---
+                    // Notas: Mi6, Sol6, Mi7, Do7, Re7, Sol7
+                    const notes = [1318.51, 1567.98, 2637.02, 2093.00, 2349.32, 3135.96];
+                    notes.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.type = 'sine';
+                        const noteStart = now + (i * 0.09); // Compás rápido alegre
+                        
+                        osc.frequency.setValueAtTime(freq, noteStart);
+                        
+                        gain.gain.setValueAtTime(0, noteStart);
+                        gain.gain.linearRampToValueAtTime(0.1, noteStart + 0.01);
+                        gain.gain.exponentialRampToValueAtTime(0.001, noteStart + 0.12);
+                        
+                        osc.start(noteStart);
+                        osc.stop(noteStart + 0.15);
+                    });
+                }
+            } catch (err) {
+                console.log("Audio Context bloqueado o no soportado por el navegador:", err);
+            }
+        }
+
+        function playIntroAndStart() {
+            playSound('magic');
+            navigateTo("game");
+            rollAll();
+        }
+
+        function navigateTo(screenId) {
+            playSound('click');
+            
+            document.getElementById("screen-welcome").classList.add("hidden");
+            document.getElementById("screen-game").classList.add("hidden");
+            document.getElementById("screen-workspace").classList.add("hidden");
+            document.getElementById("screen-cover").classList.add("hidden");
+
+            document.getElementById("screen-" + screenId).classList.remove("hidden");
+            currentScreen = screenId;
+
+            if (screenId === "workspace" && activeWorkspaceTab === "dibujala") {
+                setTimeout(resizeCanvas, 100);
+            }
+        }
+
+        function restartGame() {
+            playSound('click');
+            navigateTo("welcome");
+            
+            lockedCards = { personaje: false, lugar: false, accion: false, emocion: false };
+            updateLockUI('personaje');
+            updateLockUI('lugar');
+            updateLockUI('accion');
+            updateLockUI('emocion');
+
+            clearCanvas();
+            document.getElementById("story-text-area").value = "";
+            document.getElementById("wordCounter").textContent = "0";
+            document.getElementById("author-name-input").value = "";
+            deleteRecordedAudio();
+        }
+
+        function openStoriesModal() {
+            playSound('magic');
+            document.getElementById("modal-title").textContent = "📚 Biblioteca de Cuentos Recomendados";
+            let html = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">`;
+            CUENTOS_COMPARTIR.forEach(cuento => {
+                html += `
+                    <div class="bg-purple-900/30 border border-purple-500/20 p-4 rounded-2xl flex flex-col justify-between hover:border-brand-fuchsia/40 transition-colors">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2 ${cuento.color.split(' ')[0]}">
+                                <i class="fas ${cuento.icon} text-lg"></i>
+                                <span class="font-display font-bold text-sm tracking-wide uppercase">${cuento.title}</span>
+                            </div>
+                            <p class="text-[10px] text-purple-300 font-bold mb-1">Autor/a: ${cuento.author}</p>
+                            <p class="text-xs text-slate-300 leading-relaxed">${cuento.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            document.getElementById("modal-body").innerHTML = html;
+            document.getElementById("interactive-modal").classList.remove("hidden");
+        }
+
+        function openBoardGamesModal() {
+            playSound('magic');
+            document.getElementById("modal-title").textContent = "🎲 Juegos de Mesa en Familia";
+            let html = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">`;
+            JUEGOS_COMPARTIR.forEach(juego => {
+                html += `
+                    <div class="bg-purple-900/30 border-2 ${juego.color.split(' ')[0]} p-4 rounded-2xl hover:scale-[1.02] transition-transform">
+                        <span class="bg-purple-950 px-2.5 py-1 rounded-full text-[9px] font-bold ${juego.color.split(' ')[1]} uppercase tracking-wider mb-2.5 inline-block">
+                            ${juego.badge}
+                        </span>
+                        <h4 class="font-display font-bold text-white text-base mb-1 flex items-center gap-2">
+                            <i class="fas ${juego.icon}"></i> ${juego.title}
+                        </h4>
+                        <p class="text-xs text-purple-200 leading-relaxed">${juego.desc}</p>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            document.getElementById("modal-body").innerHTML = html;
+            document.getElementById("interactive-modal").classList.remove("hidden");
+        }
+
+        function closeModal() {
+            playSound('click');
+            document.getElementById("interactive-modal").classList.add("hidden");
+        }
+
+        function toggleFamilyMode() {
+            playSound('click');
+            familyMode = !familyMode;
+            
+            const container = document.getElementById("card-emocion-wrapper");
+            const formulaEmocion = document.getElementById("formula-emocion-container");
+            const knob = document.getElementById("family-mode-knob");
+
+            if (familyMode) {
+                container.classList.remove("hidden");
+                formulaEmocion.classList.remove("hidden");
+                knob.classList.add("translate-x-5");
+                knob.classList.remove("translate-x-0");
+                rollSingleCard("emocion");
+            } else {
+                container.classList.add("hidden");
+                formulaEmocion.classList.add("hidden");
+                knob.classList.remove("translate-x-5");
+                knob.classList.add("translate-x-0");
+            }
+        }
+
+        function toggleLock(cardType) {
+            playSound('click');
+            lockedCards[cardType] = !lockedCards[cardType];
+            updateLockUI(cardType);
+        }
+
+        function updateLockUI(cardType) {
+            const icon = document.getElementById(`lock-icon-${cardType}`);
+            const card = document.getElementById(`card-${cardType}`);
+
+            if (lockedCards[cardType]) {
+                icon.className = "fas fa-lock text-amber-400 animate-bounce";
+                card.classList.add("border-amber-400", "shadow-neon-green");
+            } else {
+                icon.className = "fas fa-lock-open text-slate-400";
+                card.classList.remove("border-amber-400", "shadow-neon-green");
+            }
+        }
+
+        // Ilustraciones Vectoriales SVG de cartas
+        function getIllustrationSvg(text, category) {
+            const normalized = text.toLowerCase();
+            
+            if (category === "personaje") {
+                if (normalized.includes("mamá")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="#f472b6" opacity="0.2"/><path d="M50 35 C35 35, 30 50, 30 55 C30 65, 40 70, 50 70 C60 70, 70 65, 70 55 C70 50, 65 35, 50 35 Z" fill="#db2777"/><circle cx="42" cy="52" r="4" fill="#fff"/><circle cx="58" cy="52" r="4" fill="#fff"/><path d="M45 62 Q50 66 55 62" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M35 25 Q50 15 65 25" stroke="#f472b6" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+                }
+                if (normalized.includes("papá")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="#3b82f6" opacity="0.2"/><path d="M50 32 C38 32, 32 45, 32 55 C32 65, 40 72, 50 72 C60 72, 68 65, 68 55 C68 45, 62 32, 50 32 Z" fill="#2563eb"/><circle cx="42" cy="50" r="5" fill="#fff"/><circle cx="58" cy="50" r="5" fill="#fff"/><circle cx="42" cy="50" r="2" fill="#000"/><circle cx="58" cy="50" r="2" fill="#000"/><path d="M35 48 L48 48 M52 48 L65 48" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M43 60 Q50 64 57 60" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+                }
+                if (normalized.includes("monstruo")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><rect x="25" y="25" width="50" height="50" rx="15" fill="#10b981"/><circle cx="40" cy="45" r="7" fill="#fff"/><circle cx="60" cy="45" r="7" fill="#fff"/><circle cx="40" cy="45" r="3" fill="#000"/><circle cx="60" cy="45" r="3" fill="#000"/><path d="M42 60 Q50 54 58 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 20 L35 28 M70 20 L65 28" stroke="#10b981" stroke-width="5" stroke-linecap="round"/></svg>`;
+                }
+                if (normalized.includes("conejo")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="55" r="30" fill="#e2e8f0"/><ellipse cx="38" cy="22" rx="8" ry="20" fill="#e2e8f0"/><ellipse cx="38" cy="22" rx="4" ry="12" fill="#f472b6"/><ellipse cx="62" cy="22" rx="8" ry="20" fill="#e2e8f0"/><ellipse cx="62" cy="22" rx="4" ry="12" fill="#f472b6"/><circle cx="42" cy="50" r="3.5" fill="#000"/><circle cx="58" cy="50" r="3.5" fill="#000"/><polygon points="47,56 53,56 50,60" fill="#f472b6"/><path d="M44 65 Q50 68 56 65" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+                }
+                return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="#db2777" opacity="0.2"/><circle cx="50" cy="45" r="22" fill="#db2777"/><circle cx="42" cy="42" r="3" fill="#fff"/><circle cx="58" cy="42" r="3" fill="#fff"/><path d="M40 75 Q50 60 60 75" fill="#db2777"/><path d="M45 53 Q50 58 55 53" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+            }
+
+            if (category === "lugar") {
+                if (normalized.includes("casa") || normalized.includes("habitación") || normalized.includes("cocina")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><rect x="25" y="45" width="50" height="40" rx="6" fill="#6d28d9"/><polygon points="20,45 80,45 50,15" fill="#db2777"/><rect x="42" y="60" width="16" height="25" fill="#a78bfa"/><circle cx="46" cy="72" r="2" fill="#fff"/></svg>`;
+                }
+                if (normalized.includes("bosque") || normalized.includes("parque") || normalized.includes("jardín") || normalized.includes("montaña") || normalized.includes("isla")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M50 15 L80 75 L20 75 Z" fill="#10b981"/><path d="M50 35 L70 75 L30 75 Z" fill="#34d399"/><rect x="45" y="75" width="10" height="15" fill="#78350f"/><circle cx="50" cy="40" r="4" fill="#fbbf24"/></svg>`;
+                }
+                if (normalized.includes("biblioteca") || normalized.includes("laboratorio")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><rect x="25" y="25" width="50" height="60" rx="4" fill="#a78bfa"/><rect x="32" y="32" width="36" height="12" fill="#4c1d95"/><rect x="32" y="48" width="36" height="12" fill="#4c1d95"/><rect x="35" y="34" width="8" height="10" fill="#f472b6"/><rect x="47" y="34" width="12" height="10" fill="#34d399"/><rect x="40" y="50" width="10" height="10" fill="#fbbf24"/></svg>`;
+                }
+                return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="#6d28d9" opacity="0.2"/><circle cx="50" cy="45" r="20" fill="#6d28d9"/><path d="M50 45 L50 75" stroke="#6d28d9" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="78" r="4" fill="#6d28d9"/></svg>`;
+            }
+
+            if (category === "accion") {
+                if (normalized.includes("descubrir") || normalized.includes("encontrar") || normalized.includes("buscar") || normalized.includes("misterio") || normalized.includes("mapa")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="45" cy="45" r="20" stroke="#10b981" stroke-width="8" fill="none"/><line x1="59" y1="59" x2="85" y2="85" stroke="#10b981" stroke-width="10" stroke-linecap="round"/><circle cx="45" cy="45" r="8" fill="#34d399"/></svg>`;
+                }
+                if (normalized.includes("construir") || normalized.includes("máquina") || normalized.includes("diseñar") || normalized.includes("inventar")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M30 65 L65 30 L70 35 L35 70 Z" fill="#10b981"/><rect x="20" y="65" width="15" height="15" rx="2" fill="#fbbf24"/><circle cx="68" cy="32" r="5" fill="#ef4444"/></svg>`;
+                }
+                if (normalized.includes("ayudar") || normalized.includes("conectar") || normalized.includes("compartir") || normalized.includes("entender")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M50 80 C20 50, 10 30, 30 15 C45 5, 50 25, 50 25 C50 25, 55 5, 70 15 C90 30, 80 50, 50 80 Z" fill="#ef4444"/><circle cx="35" cy="30" r="4" fill="#fff" opacity="0.4"/></svg>`;
+                }
+                return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="#10b981" opacity="0.2"/><path d="M30 50 L45 65 L75 35" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
+            }
+
+            if (category === "emocion") {
+                if (normalized.includes("alegría")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="35" fill="#fbbf24"/><circle cx="40" cy="42" r="4" fill="#000"/><circle cx="60" cy="42" r="4" fill="#000"/><path d="M35 55 Q50 72 65 55" stroke="#000" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
+                }
+                if (normalized.includes("miedo")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="35" fill="#a78bfa"/><circle cx="40" cy="42" r="6" fill="#fff"/><circle cx="60" cy="42" r="6" fill="#fff"/><circle cx="40" cy="42" r="3" fill="#000"/><circle cx="60" cy="42" r="3" fill="#000"/><path d="M40 62 Q50 52 60 62" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`;
+                }
+                if (normalized.includes("enojo")) {
+                    return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="35" fill="#ef4444"/><path d="M30 35 L45 42 M70 35 L55 42" stroke="#000" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="48" r="4" fill="#000"/><circle cx="60" cy="48" r="4" fill="#000"/><path d="M38 65 Q50 56 62 65" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`;
+                }
+                return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="35" fill="#34d399"/><circle cx="40" cy="42" r="4" fill="#000"/><circle cx="60" cy="42" r="4" fill="#000"/><path d="M38 58 L62 58" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`;
+            }
+            return "";
+        }
+
+        function animateCardText(cardId, finalData, category) {
+            const cardText = document.getElementById(`card-text-${cardId}`);
+            const cardSub = document.getElementById(`card-sub-${cardId}`);
+            const illContainer = document.getElementById(`ill-container-${cardId}`);
+            const cardElement = document.getElementById(`card-${cardId}`);
+
+            const pool = category === "personaje" ? PERSONAJES :
+                         category === "lugar" ? LUGARES :
+                         category === "accion" ? ACCIONES : EMOCIONES;
+
+            let steps = 6;
+            let interval = 80;
+
+            cardElement.classList.add("scale-[1.03]");
+            playSound('card');
+
+            function spin() {
+                if (steps > 0) {
+                    const temp = pool[Math.floor(Math.random() * pool.length)];
+                    cardText.textContent = temp.text;
+                    cardSub.textContent = temp.sub || temp.category;
+                    illContainer.innerHTML = getIllustrationSvg(temp.text, category);
+                    steps--;
+                    setTimeout(spin, interval);
+                } else {
+                    cardElement.classList.remove("scale-[1.03]");
+                    cardText.textContent = finalData.text.charAt(0).toUpperCase() + finalData.text.slice(1);
+                    cardSub.textContent = finalData.sub || finalData.category;
+                    illContainer.innerHTML = getIllustrationSvg(finalData.text, category);
+                    updateFormulaUI();
+                }
+            }
+            spin();
+        }
+
+        function rollSingleCard(cardType) {
+            if (lockedCards[cardType]) return;
+
+            const pool = cardType === "personaje" ? PERSONAJES :
+                         cardType === "lugar" ? LUGARES :
+                         cardType === "accion" ? ACCIONES : EMOCIONES;
+
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
+            selectedCards[cardType] = chosen;
+
+            animateCardText(cardType, chosen, cardType);
+        }
+
+        function rollAll() {
+            rollSingleCard("personaje");
+            rollSingleCard("lugar");
+            rollSingleCard("accion");
+            if (familyMode) {
+                rollSingleCard("emocion");
+            }
+        }
+
+        function updateFormulaUI() {
+            if (selectedCards.personaje) {
+                document.getElementById("formula-personaje").textContent = selectedCards.personaje.text;
+            }
+            if (selectedCards.lugar) {
+                document.getElementById("formula-lugar").textContent = selectedCards.lugar.text;
+            }
+            if (selectedCards.accion) {
+                document.getElementById("formula-accion").textContent = selectedCards.accion.text.toLowerCase();
+            }
+            if (familyMode && selectedCards.emocion) {
+                document.getElementById("formula-emocion").textContent = selectedCards.emocion.text;
+            }
+        }
+
+        function goToWorkspace() {
+            if (!selectedCards.personaje || !selectedCards.lugar || !selectedCards.accion) {
+                rollAll();
+            }
+
+            let summary = `"${selectedCards.personaje.text} llega a ${selectedCards.lugar.text} para ${selectedCards.accion.text.toLowerCase()}."`;
+            if (familyMode && selectedCards.emocion) {
+                summary += ` ¡Y se siente con mucha ${selectedCards.emocion.text}!`;
+            }
+            document.getElementById("workspace-summary-text").textContent = summary;
+
+            navigateTo("workspace");
+            setWorkspaceTab('escribela');
+        }
+
+        function goToGame() {
+            navigateTo("game");
+        }
+
+        function setWorkspaceTab(tabId) {
+            playSound('click');
+            activeWorkspaceTab = tabId;
+
+            document.getElementById("tab-escribela").className = "flex flex-col sm:flex-row items-center justify-center gap-2 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all duration-300 text-purple-200 hover:bg-purple-900/40";
+            document.getElementById("tab-grabala").className = "flex flex-col sm:flex-row items-center justify-center gap-2 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all duration-300 text-purple-200 hover:bg-purple-900/40";
+            document.getElementById("tab-dibujala").className = "flex flex-col sm:flex-row items-center justify-center gap-2 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all duration-300 text-purple-200 hover:bg-purple-900/40";
+
+            document.getElementById("panel-escribela").classList.add("hidden");
+            document.getElementById("panel-grabala").classList.add("hidden");
+            document.getElementById("panel-dibujala").classList.add("hidden");
+
+            if (tabId === "escribela") {
+                document.getElementById("tab-escribela").className = "flex flex-col sm:flex-row items-center justify-center gap-2 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all duration-300 bg-brand-fuchsia text-white";
+                document.getElementById("panel-escribela").classList.remove("hidden");
+            } else if (tabId === "grabala") {
+                document.getElementById("tab-grabala").className = "flex flex-col sm:flex-row items-center justify-center gap-2 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all duration-300 bg-brand-purple text-white";
+                document.getElementById("panel-grabala").classList.remove("hidden");
+            } else if (tabId === "dibujala") {
+                document.getElementById("tab-dibujala").className = "flex flex-col sm:flex-row items-center justify-center gap-2 py-3 rounded-xl font-display font-bold text-xs sm:text-sm transition-all duration-300 bg-brand-green text-purple-950";
+                document.getElementById("panel-dibujala").classList.remove("hidden");
+                setTimeout(resizeCanvas, 100);
+            }
+        }
+
+        function updateWordCount() {
+            const text = document.getElementById("story-text-area").value.trim();
+            const words = text === "" ? 0 : text.split(/\s+/).length;
+            document.getElementById("wordCounter").textContent = words;
+        }
+
+        // Pizarra Mágica
+        const canvas = document.getElementById("drawing-canvas");
+        const ctx = canvas.getContext("2d");
+
+        function resizeCanvas() {
+            const container = document.getElementById("canvas-container");
+            if (!container) return;
+
+            const w = container.clientWidth || 400;
+            const h = container.clientHeight || 300;
+
+            let tempCanvas = null;
+            if (canvas.width > 0 && canvas.height > 0) {
+                tempCanvas = document.createElement("canvas");
+                tempCanvas.width = canvas.width;
+                tempCanvas.height = canvas.height;
+                const tempCtx = tempCanvas.getContext("2d");
+                tempCtx.drawImage(canvas, 0, 0);
+            }
+
+            canvas.width = w;
+            canvas.height = h;
+
+            ctx.lineJoin = "round";
+            ctx.lineCap = "round";
+            ctx.strokeStyle = brushColor;
+            ctx.lineWidth = brushWidth;
+
+            if (tempCanvas) {
+                ctx.drawImage(tempCanvas, 0, 0, w, h);
+            }
+        }
+
+        function getCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            if (e.touches && e.touches.length > 0) {
+                return {
+                    x: e.touches[0].clientX - rect.left,
+                    y: e.touches[0].clientY - rect.top
+                };
+            } else if (e.changedTouches && e.changedTouches.length > 0) {
+                return {
+                    x: e.changedTouches[0].clientX - rect.left,
+                    y: e.changedTouches[0].clientY - rect.top
+                };
+            }
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const coords = getCoords(e);
+            startX = coords.x;
+            startY = coords.y;
+            lastX = coords.x;
+            lastY = coords.y;
+
+            if (currentTool === 'brush') {
+                ctx.beginPath();
+                ctx.arc(lastX, lastY, brushWidth / 2, 0, Math.PI * 2);
+                ctx.fillStyle = brushColor;
+                ctx.fill();
+            } else if (currentTool === 'stamp') {
+                drawStamp(coords.x, coords.y);
+                isDrawing = false; // Las estampas son de un solo toque
+            } else {
+                // Respaldamos el canvas para previsualizar figuras de arrastre sin dañar el fondo
+                canvasBackup = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            if (e.cancelable) e.preventDefault();
+
+            const coords = getCoords(e);
+
+            if (currentTool === 'brush') {
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(coords.x, coords.y);
+                ctx.strokeStyle = brushColor;
+                ctx.lineWidth = brushWidth;
+                ctx.stroke();
+
+                lastX = coords.x;
+                lastY = coords.y;
+            } else {
+                // Restauramos el fondo antes de dibujar la previsualización de la figura
+                ctx.putImageData(canvasBackup, 0, 0);
+                ctx.strokeStyle = brushColor;
+                ctx.lineWidth = brushWidth;
+                ctx.fillStyle = brushColor;
+
+                if (currentTool === 'line') {
+                    ctx.beginPath();
+                    ctx.moveTo(startX, startY);
+                    ctx.lineTo(coords.x, coords.y);
+                    ctx.stroke();
+                } else if (currentTool === 'rect') {
+                    ctx.beginPath();
+                    ctx.rect(startX, startY, coords.x - startX, coords.y - startY);
+                    ctx.stroke();
+                } else if (currentTool === 'circle') {
+                    ctx.beginPath();
+                    let radius = Math.sqrt(Math.pow(coords.x - startX, 2) + Math.pow(coords.y - startY, 2));
+                    ctx.arc(startX, startY, radius, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function drawStamp(x, y) {
+            playSound('click');
+            ctx.save();
+            // Escalamos proporcionalmente la estampa según la barra deslizadora
+            ctx.font = `${brushWidth * 3 + 18}px Inter`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(currentStamp, x, y);
+            ctx.restore();
+        }
+
+        // Configuración de herramientas de pizarra
+        function setTool(tool) {
+            playSound('click');
+            currentTool = tool;
+
+            // Actualización visual de botones de herramientas
+            document.querySelectorAll("[id^='tool-']").forEach(btn => {
+                btn.classList.remove("bg-brand-fuchsia", "text-white");
+                btn.classList.add("bg-purple-900/60", "text-purple-200");
+            });
+            const activeBtn = document.getElementById(`tool-${tool}`);
+            if (activeBtn) {
+                activeBtn.classList.remove("bg-purple-900/60", "text-purple-200");
+                activeBtn.classList.add("bg-brand-fuchsia", "text-white");
+            }
+
+            // Mostramos u ocultamos el subpanel de calcomanías
+            const stampPanel = document.getElementById("stamp-selector-panel");
+            if (tool === 'stamp') {
+                stampPanel.classList.remove("hidden");
+                // Selecciona el primer sticker por defecto al activar la herramienta (Hada)
+                setStamp('🧚', 'stamp-btn-hada');
+            } else {
+                stampPanel.classList.add("hidden");
+            }
+        }
+
+        function setStamp(stampSymbol, btnId) {
+            playSound('click');
+            currentStamp = stampSymbol;
+
+            // Marcamos visualmente el botón de estampa activa
+            document.querySelectorAll("[id^='stamp-btn-']").forEach(btn => {
+                btn.classList.remove("ring-2", "ring-amber-400", "scale-110", "bg-purple-900/30");
+            });
+            const activeBtn = document.getElementById(btnId);
+            if (activeBtn) {
+                activeBtn.classList.add("ring-2", "ring-amber-400", "scale-110", "bg-purple-900/30");
+            }
+        }
+
+        canvas.addEventListener("mousedown", startDrawing);
+        canvas.addEventListener("mousemove", draw);
+        canvas.addEventListener("mouseup", stopDrawing);
+        canvas.addEventListener("mouseleave", stopDrawing);
+
+        canvas.addEventListener("touchstart", function(e) {
+            startDrawing(e);
+        }, { passive: false });
+
+        canvas.addEventListener("touchmove", function(e) {
+            draw(e);
+        }, { passive: false });
+
+        canvas.addEventListener("touchend", stopDrawing);
+        canvas.addEventListener("touchcancel", stopDrawing);
+
+        function setDrawColor(color) {
+            playSound('click');
+            brushColor = color;
+            ctx.strokeStyle = color;
+            
+            document.querySelectorAll("[id^='color-']").forEach(btn => {
+                btn.classList.remove("scale-110", "ring-2", "ring-offset-2", "ring-offset-[#1b0e30]", "ring-amber-500");
+            });
+            const selectedBtn = document.getElementById(`color-${color.replace('#', '')}`);
+            if (selectedBtn) {
+                selectedBtn.classList.add("scale-110", "ring-2", "ring-offset-2", "ring-offset-[#1b0e30]", "ring-amber-500");
+            }
+        }
+
+        function setBrushWidth(width) {
+            brushWidth = width;
+            ctx.lineWidth = width;
+            document.getElementById("brush-val").textContent = width;
+        }
+
+        function clearCanvas() {
+            playSound('click');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Grabador de Voz
+        async function initAudioVisualizer(stream) {
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioCtx.createMediaStreamSource(stream);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 64;
+                source.connect(analyser);
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+                drawVisualizer();
+            } catch (e) {
+                console.log("No se pudo iniciar el ecualizador:", e);
+            }
+        }
+
+        function drawVisualizer() {
+            if (!isRecording) return;
+            visualizerId = requestAnimationFrame(drawVisualizer);
+
+            const visCanvas = document.getElementById("mic-visualizer");
+            const visCtx = visCanvas.getContext("2d");
+            const W = visCanvas.width;
+            const H = visCanvas.height;
+
+            analyser.getByteFrequencyData(dataArray);
+            visCtx.fillStyle = "#150924";
+            visCtx.fillRect(0, 0, W, H);
+
+            const barWidth = (W / dataArray.length) * 1.5;
+            let barHeight;
+            let x = 0;
+
+            for (let i = 0; i < dataArray.length; i++) {
+                barHeight = dataArray[i] / 2;
+                visCtx.fillStyle = `rgb(${barHeight + 100}, 39, 119)`;
+                visCtx.fillRect(x, H - barHeight, barWidth - 2, barHeight);
+                x += barWidth;
+            }
+        }
+
+        async function toggleRecording() {
+            if (isRecording) {
+                isRecording = false;
+                mediaRecorder.stop();
+                playSound('click');
+                document.getElementById("record-icon").className = "fas fa-microphone";
+                document.getElementById("btn-record-toggle").classList.remove("bg-red-500");
+                document.getElementById("btn-record-toggle").classList.add("bg-brand-fuchsia");
+                document.getElementById("mic-status").textContent = "Grabación completada";
+                document.getElementById("mic-timer").classList.add("hidden");
+                clearInterval(recordTimer);
+            } else {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    isRecording = true;
+                    recordedChunks = [];
+                    mediaRecorder = new MediaRecorder(stream);
+                    
+                    mediaRecorder.ondataavailable = (e) => {
+                        if (e.data.size > 0) recordedChunks.push(e.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        audioBlob = new Blob(recordedChunks, { type: 'audio/webm' });
+                        audioUrl = URL.createObjectURL(audioBlob);
+                        playbackAudio = new Audio(audioUrl);
+                        
+                        document.getElementById("audio-playback-container").classList.remove("hidden");
+                        stream.getTracks().forEach(track => track.stop());
+                    };
+
+                    mediaRecorder.start();
+                    playSound('magic');
+                    initAudioVisualizer(stream);
+
+                    document.getElementById("record-icon").className = "fas fa-stop";
+                    document.getElementById("btn-record-toggle").classList.remove("bg-brand-fuchsia");
+                    document.getElementById("btn-record-toggle").classList.add("bg-red-500");
+                    document.getElementById("mic-status").textContent = "Grabando... ¡Sigue hablando! 🎤";
+                    
+                    recordSeconds = 0;
+                    document.getElementById("mic-timer").textContent = "00:00";
+                    document.getElementById("mic-timer").classList.remove("hidden");
+                    recordTimer = setInterval(() => {
+                        recordSeconds++;
+                        const min = String(Math.floor(recordSeconds / 60)).padStart(2, '0');
+                        const sec = String(recordSeconds % 60).padStart(2, '0');
+                        document.getElementById("mic-timer").textContent = `${min}:${sec}`;
+                    }, 1000);
+
+                } catch (err) {
+                    console.log("No se pudo acceder al micrófono:", err);
+                    document.getElementById("mic-status").textContent = "Permiso denegado. ¡Escribe o dibuja tu cuento!";
+                }
+            }
+        }
+
+        function playRecordedAudio() {
+            if (!playbackAudio) return;
+            playSound('click');
+            const btn = document.getElementById("btn-audio-play");
+            const icon = document.getElementById("play-audio-icon");
+
+            if (playbackAudio.paused) {
+                playbackAudio.play();
+                icon.className = "fas fa-pause";
+                
+                playbackAudio.ontimeupdate = () => {
+                    const progress = (playbackAudio.currentTime / playbackAudio.duration) * 100;
+                    document.getElementById("audio-progress").style.width = `${progress}%`;
+                };
+
+                playbackAudio.onended = () => {
+                    icon.className = "fas fa-play";
+                    document.getElementById("audio-progress").style.width = "0%";
+                };
+            } else {
+                playbackAudio.pause();
+                icon.className = "fas fa-play";
+            }
+        }
+
+        function deleteRecordedAudio() {
+            playbackAudio = null;
+            audioUrl = null;
+            audioBlob = null;
+            document.getElementById("audio-playback-container").classList.add("hidden");
+            document.getElementById("mic-status").textContent = "La grabadora está lista para escuchar tu voz";
+        }
+
+        function compileStoryBook() {
+            let title = "Las Aventuras de ";
+            if (selectedCards.personaje) {
+                const baseText = selectedCards.personaje.text.toLowerCase();
+                if (baseText.includes("niña")) title += "la Niña Increíble";
+                else if (baseText.includes("niño")) title += "el Niño Valiente";
+                else if (baseText.includes("monstruo")) title += "el Monstruo de Oro";
+                else if (baseText.includes("familia")) title += "la Gran Familia";
+                else title += "un Hermoso Amigo";
+            }
+            title += " en " + (selectedCards.lugar ? selectedCards.lugar.sub : "la Fantasía");
+
+            let authorName = document.getElementById("author-name-input").value.trim();
+            if (!authorName) authorName = "Pequeño Creador Aventurero";
+
+            document.getElementById("book-title-display").textContent = title;
+            document.getElementById("book-author-display").textContent = authorName;
+
+            const drawCanvas = document.getElementById("drawing-canvas");
+            const hasDrawing = ctx.getImageData(0, 0, drawCanvas.width, drawCanvas.height).data.some(channel => channel !== 0);
+            
+            const coverImage = document.getElementById("cover-dynamic-image");
+            const coverFallback = document.getElementById("cover-fallback-icon");
+
+            if (hasDrawing) {
+                coverImage.src = drawCanvas.toDataURL();
+                coverImage.classList.remove("hidden");
+                coverFallback.classList.add("hidden");
+            } else {
+                coverImage.classList.add("hidden");
+                coverFallback.classList.remove("hidden");
+            }
+
+            countHistoryCreated++;
+            document.getElementById("globalCounter").textContent = countHistoryCreated;
+
+            playSound('fanfare');
+            navigateTo("cover");
+        }
+
+        window.onload = function() {
+            document.getElementById("globalCounter").textContent = countHistoryCreated;
+        }
+    </script>
+</body>
+</html>
